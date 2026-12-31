@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المراجعة الشاملة | الثاني الثانوي — نظام المسارات</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg1:#e0f2fe;--bg2:#fef3c7;
+  --navy:#0f172a;--card:#ffffff;
+  --text:#0f172a;--muted:#64748b;
+  --border:#cbd5e1;--danger:#dc2626;--success:#15803d;
+}
+body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--text);line-height:1.9;min-height:100vh}
+.container{max-width:1150px;margin:0 auto;padding:0 18px}
+
+.site-header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;text-align:center;padding:24px 0 18px;border-bottom:5px solid #d97706}
+.site-header h1{font-size:1.9rem}
+.site-header p{opacity:.9;margin-top:4px;font-size:.94rem}
+
+main{background:var(--card);border-radius:16px;padding:30px 26px;box-shadow:0 8px 24px rgba(15,23,42,.12);min-height:520px;margin:26px auto 55px}
+
+/* 1) ترحيب */
+.welcome-page{text-align:center;padding:45px 20px;max-width:720px;margin:0 auto}
+.welcome-page .author{display:inline-block;background:#ecfdf5;border:2px solid #0d9488;color:#0f172a;padding:6px 22px;border-radius:25px;font-weight:800;font-size:1rem;margin-bottom:18px}
+.welcome-page h2{color:#0f172a;font-size:2rem;margin-bottom:12px}
+.welcome-page p.lead{color:var(--muted);font-size:1.05rem;margin-bottom:28px}
+.welcome-page .btn-enter{padding:15px 46px;font-size:1.12rem;border-radius:14px;border:none;background:linear-gradient(135deg,#0d9488,#d97706);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(13,148,136,.35);transition:all .25s}
+.welcome-page .btn-enter:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(13,148,136,.45)}
+
+/* 2) المواد */
+.hub-page{text-align:center;padding:10px 5px}
+.hub-page h2{color:#0f172a;font-size:1.6rem;margin-bottom:8px}
+.hub-page .sub{color:var(--muted);margin-bottom:26px}
+.subjects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.subject-tile{border-radius:18px;padding:28px 20px;border:2px solid var(--border);cursor:pointer;transition:all .22s;text-align:center;color:#fff}
+.subject-tile:hover{transform:translateY(-6px);box-shadow:0 12px 26px rgba(15,23,42,.2)}
+.subject-tile .icon{font-size:2.8rem;margin-bottom:8px}
+.subject-tile h3{font-size:1.3rem;margin-bottom:6px}
+.subject-tile p{font-size:.9rem;opacity:.92}
+.tile-math{background:linear-gradient(135deg,#0f2740,#0d9488)}
+.tile-arabic{background:linear-gradient(135deg,#4c1d95,#9d174d)}
+.tile-english{background:linear-gradient(135deg,#0f172a,#0284c7)}
+.tile-biology{background:linear-gradient(135deg,#0c4a6e,#065f46)}
+.tile-physics{background:linear-gradient(135deg,#312e81,#6d28d9)}
+.tile-chemistry{background:linear-gradient(135deg,#134e4a,#15803d)}
+
+/* 3) قوائم */
+.list-page h2{color:#0f172a;font-size:1.55rem;margin-bottom:6px;border-bottom:3px solid #d97706;padding-bottom:10px}
+.list-page .hint{color:var(--muted);font-size:.93rem;margin-bottom:20px}
+.page-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.page-btn{display:block;width:100%;text-align:right;padding:16px 18px;border:2px solid var(--border);border-radius:14px;background:#f8fafc;cursor:pointer;transition:all .2s;font-size:1rem;font-weight:800;color:#0f172a}
+.page-btn:hover{background:#f0fdfa;border-color:#0d9488;transform:translateX(-5px)}
+.page-btn .desc{display:block;font-size:.84rem;font-weight:500;color:var(--muted);margin-top:3px}
+.page-btn.final-btn{grid-column:1 / -1;background:linear-gradient(135deg,#d97706,#f59e0b);border-color:#d97706;color:#fff;text-align:center}
+.page-btn.final-btn .desc{color:#fff;opacity:.92}
+.page-btn.final-btn:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(217,119,6,.35)}
+
+.top-back{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.back-btn{padding:8px 18px;border:2px solid #0f172a;border-radius:10px;background:#fff;color:#0f172a;font-weight:700;cursor:pointer;font-size:.92rem}
+.back-btn:hover{background:#0f172a;color:#fff}
+
+/* 4) الدرس */
+.lesson-head{border-bottom:3px solid #d97706;padding-bottom:12px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.lesson-head h2{color:#0f172a;font-size:1.4rem}
+.lesson-head .tag{background:#0d9488;color:#fff;padding:4px 14px;border-radius:20px;font-size:.8rem;font-weight:700}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.side-box{border-radius:14px;padding:18px}
+.side-box.important{background:#fff7ed;border:2px solid #f59e0b}
+.side-box.summary{background:#ecfdf5;border:2px solid #0d9488}
+.side-box .box-title{display:inline-block;font-size:.85rem;font-weight:800;padding:3px 12px;border-radius:8px;margin-bottom:12px}
+.side-box.important .box-title{background:#d97706;color:#fff}
+.side-box.summary .box-title{background:#0d9488;color:#fff}
+.side-box h4{color:#0f172a;margin:12px 0 6px;font-size:1.03rem}
+.side-box ul,.side-box ol{margin-right:20px}
+.side-box li{margin-bottom:7px;font-size:.94rem}
+.side-box p{font-size:.94rem;margin-bottom:8px}
+.formula{background:#fff;border-right:4px solid #0f172a;padding:8px 12px;border-radius:8px;font-weight:700;margin:8px 0;color:#0f172a;direction:ltr;text-align:left;font-family:"Cambria Math",serif}
+.example{background:#fef3c7;border-right:4px solid #d97706;padding:8px 12px;border-radius:8px;margin:8px 0;font-size:.92rem}
+.detailed-explain{margin-top:22px;background:#f8fafc;border:2px solid #0f172a;border-radius:14px;padding:20px}
+.detailed-explain h3{color:#0f172a;font-size:1.2rem;margin-bottom:10px;border-bottom:2px dashed var(--border);padding-bottom:8px}
+.detailed-explain p{font-size:.96rem;margin-bottom:8px}
+
+.practice-box{margin-top:22px;background:#f0fdfa;border:2px dashed #0d9488;border-radius:14px;padding:18px}
+.practice-box h3{color:#0f172a;font-size:1.12rem;margin-bottom:12px}
+.practice-q{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}
+.practice-q .pq-title{font-weight:700;color:#0f172a;margin-bottom:10px}
+.practice-q .pq-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.practice-q .pq-opt{padding:8px 16px;border:2px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;font-size:.94rem;transition:all .15s}
+.practice-q .pq-opt:hover{border-color:#0d9488;background:#ccfbf1}
+.practice-q .pq-opt.correct{border-color:var(--success);background:#dcfce7;font-weight:700}
+.practice-q .pq-opt.wrong{border-color:var(--danger);background:#fee2e2}
+.practice-q .pq-feedback{margin-top:8px;font-weight:700;font-size:.92rem}
+.practice-q .pq-feedback.ok{color:var(--success)}
+.practice-q .pq-feedback.no{color:var(--danger)}
+.solution-btn{padding:7px 18px;border:2px solid #0f172a;border-radius:8px;background:#fff;color:#0f172a;font-weight:700;cursor:pointer;font-size:.9rem}
+.solution-btn:hover{background:#0f172a;color:#fff}
+.solution-content{display:none;margin-top:10px;background:#fef3c7;border-right:4px solid #d97706;padding:10px 14px;border-radius:8px;font-size:.92rem}
+.solution-content.show{display:block}
+
+/* 5) الاختبار التفاعلي (سؤال بسؤال) */
+.quiz-topbar{
+  background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;
+  border-radius:14px;padding:16px 22px;margin-bottom:18px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+}
+.quiz-topbar h2{font-size:1.15rem}
+.quiz-topbar .progress{background:#d97706;padding:4px 14px;border-radius:20px;font-size:.85rem;font-weight:700}
+
+.progress-track{
+  width:100%;height:12px;background:#e2e8f0;border-radius:10px;
+  margin-bottom:18px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,#0d9488,#d97706);
+  width:0%;transition:width .3s;
+}
+
+.single-question{
+  background:#f8fafc;border:1px solid var(--border);
+  border-radius:16px;padding:26px;
+  box-shadow:0 4px 14px rgba(15,23,42,.06);
+}
+.single-question .q-label{
+  display:inline-block;background:#0f172a;color:#fff;
+  padding:4px 14px;border-radius:20px;font-size:.82rem;font-weight:700;margin-bottom:14px;
+}
+.single-question .q-body{
+  font-weight:700;font-size:1.15rem;color:#0f172a;margin-bottom:20px;
+}
+.single-question .choices{display:flex;flex-direction:column;gap:10px}
+.choice-btn{
+  padding:14px 18px;border:2px solid var(--border);
+  border-radius:11px;background:#fff;cursor:pointer;
+  text-align:right;font-size:1rem;font-weight:600;
+  transition:all .15s;
+}
+.choice-btn:hover{border-color:#0d9488;background:#f0fdfa;transform:translateX(-4px)}
+
+/* النتيجة النهائية */
+.result-box{text-align:center;padding:35px;background:linear-gradient(135deg,#f0f9ff,#fef3c7);border-radius:16px;border:2px solid #0d9488;margin-bottom:20px}
+.result-box h2{color:#0f172a;margin-bottom:10px}
+.score{font-size:3.2rem;font-weight:800;margin:8px 0}
+.score.pass{color:var(--success)}
+.score.fail{color:var(--danger)}
+.result-box p{color:var(--muted);margin-bottom:10px}
+
+.actions{text-align:center;margin-top:20px}
+.btn{padding:11px 26px;border:none;border-radius:10px;font-size:.98rem;font-weight:700;cursor:pointer;margin:5px;transition:all .2s}
+.btn-main{background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff}
+.btn-gold{background:#d97706;color:#fff}
+.btn-outline{background:#fff;border:2px solid #0f172a;color:#0f172a}
+
+.site-footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:18px 0;font-size:.86rem;border-top:4px solid #d97706}
+
+@media(max-width:760px){.page-list,.split{grid-template-columns:1fr}.site-header h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <h1>📚 المراجعة الشاملة</h1>
+    <p>الثاني الثانوي — نظام المسارات — السنة الثانية</p>
+  </div>
+</header>
+
+<div class="container">
+  <main id="app"></main>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>المراجعة الشاملة — الثاني الثانوي — نظام المسارات — 1448هـ</p>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   البيانات: 6 مواد + دروس (مهم + ملخص + شرح + 10 أسئلة) + بنك أسئلة (20)
+   ===================================================================== */
+const allData = {
+  math: {
+    name:"الرياضيات 2-1", icon:"📐", tileClass:"tile-math",
+    lessons:[
+      { id:"m1", title:"الفصل الأول: الدوال والمتباينات",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الدالة:</strong> تربط كل عنصر في المجال بعنصر واحد في المدى.</li><li><strong>المجال والمدى.</strong></li><li><strong>اختبار الخط الرأسي.</strong></li><li><strong>الدالة الخطية:</strong> f(x)=mx+b.</li><li><strong>البرمجة الخطية.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>الدالة تربط المدخل x بالمخرج y. لرسمها نكوّن جدول قيم.</p><div class="formula">f(x) = mx + b</div><div class="example"><strong>مثال:</strong> f(x)=2x+3 مجالها جميع الأعداد الحقيقية.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الدالة علاقة بين مجموعتين، لكل عنصر في المجال عنصر واحد فقط في المدى. نختبر كون العلاقة دالة عبر اختبار الخط الرأسي. أنظمة المتباينات تُحل بيانياً بتظليل مناطق الحل وإيجاد التقاطع، وتُستخدم البرمجة الخطية لإيجاد أكبر ربح أو أقل تكلفة من رؤوس منطقة الحل.</p>`,
+        practice:[
+          {q:"ما تعريف الدالة؟",options:["تربط كل عنصر بأكثر من عنصر","تربط كل عنصر بعنصر واحد فقط","متباينة","مصفوفة"],answer:1,solution:"الدالة تربط كل عنصر بعنصر واحد فقط."},
+          {q:"اختبار الخط الرأسي يستخدم لـ:",options:["نوع الدالة","هل التمثيل دالة","المدى","المتباينات"],answer:1,solution:"إذا قطع الخط الرأسي أكثر من مرة فليس دالة."},
+          {q:"مجال f(x)=2x+3:",options:["الموجبة","السالبة","جميع الأعداد الحقيقية","الصفر"],answer:2,solution:"دالة خطية مجالها جميع الأعداد الحقيقية."},
+          {q:"أي مما يلي دالة خطية؟",options:["f(x)=x²","f(x)=3x+5","f(x)=1/x","f(x)=√x"],answer:1,solution:"الصورة mx+b."},
+          {q:"منطقة حل نظام متباينات بيانياً:",options:["الاتحاد","التقاطع","الخطوط","الرؤوس"],answer:1,solution:"تقاطع المناطق المظللة."},
+          {q:"خط المتباينة ≥ يكون:",options:["متقطع","متصل","لا يرسم","منحنى"],answer:1,solution:"متصل لأنها تتضمن التساوي."},
+          {q:"البرمجة الخطية تهدف إلى:",options:["أكبر ربح أو أقل تكلفة","إيجاد المجال","رسم المنحنى","حل التربيعية"],answer:0,solution:"تحسين دالة الهدف ضمن قيود."},
+          {q:"أفضل حل للبرمجة الخطية:",options:["أي رأس","الرأس المحقق للهدف","الأكبر","الأصغر"],answer:1,solution:"نختبر رؤوس منطقة الحل."},
+          {q:"f(2) إذا f(x)=3x−1:",options:["5","6","4","7"],answer:0,solution:"3(2)−1=5."},
+          {q:"المتغير المستقل:",options:["y","x","b","m"],answer:1,solution:"x هو المدخل."}
+        ]
+      },
+      { id:"m2", title:"الفصل الثاني: المصفوفات",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>المصفوفة:</strong> ترتيب مستطيل للأعداد.</li><li><strong>الرتبة m×n.</strong></li><li><strong>المحدد 2×2:</strong> ad−bc.</li><li><strong>المعكوس:</strong> إذا det≠0.</li><li><strong>AX=B ⇒ X=A⁻¹B.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>الجمع/الطرح بعناصر متناظرة، والضرب صفوف × أعمدة.</p><div class="formula">A⁻¹ = (1/det)[d -b; -c a]</div><div class="example"><strong>مثال:</strong> [2 1; 3 4] محدده 5.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>المصفوفة جدول أعداد. نجمع ونطرح إذا تساوت الرتبة. نضرب بشرط أن أعمدة الأولى = صفوف الثانية. المحدد لمصفوفة 2×2 هو ad−bc، والمعكوس يوجد فقط إذا كان المحدد غير صفري. تُستخدم المصفوفات في حل الأنظمة عبر X=A⁻¹B.</p>`,
+        practice:[
+          {q:"رتبة 2×3:",options:["2 أعمدة 3 صفوف","2 صفوف 3 أعمدة","5","لا شيء"],answer:1,solution:"صفوف × أعمدة."},
+          {q:"شرط جمع مصفوفتين:",options:["نفس الرتبة","إحداهما مربعة","إحداهما صفر","لا شرط"],answer:0,solution:"العناصر المتناظرة."},
+          {q:"شرط ضرب A×B:",options:["صفوف A=أعمدة B","أعمدة A=صفوف B","نفس الرتبة","A مربعة"],answer:1,solution:"أعمدة الأولى = صفوف الثانية."},
+          {q:"محدد [a b; c d]:",options:["ad+bc","ad−bc","ab−cd","a+d"],answer:1,solution:"ad−bc."},
+          {q:"محدد [2 1; 3 4]:",options:["5","8","11","−5"],answer:0,solution:"8−3=5."},
+          {q:"المعكوس موجود إذا:",options:["det=0","det≠0","مربعة فقط","صفرية"],answer:1,solution:"المحدد غير صفري."},
+          {q:"لحل AX=B نضرب بـ:",options:["A","A⁻¹","B","B⁻¹"],answer:1,solution:"X=A⁻¹B."},
+          {q:"رتبة (2×3)×(3×4):",options:["2×4","3×3","3×4","2×3"],answer:0,solution:"صفوف الأولى × أعمدة الثانية."},
+          {q:"المصفوفة الوحدة:",options:["أصفار","قطرها آحاد","آحاد","بلا محدد"],answer:1,solution:"العناصر القطرية 1."},
+          {q:"det([1 0; 0 1]):",options:["0","1","2","−1"],answer:1,solution:"1×1−0=1."}
+        ]
+      },
+      { id:"m3", title:"الفصل الثالث: كثيرات الحدود ودوالها",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>كثيرة الحدود:</strong> aₙxⁿ+...+a₀.</li><li><strong>الدرجة:</strong> أعلى أس.</li><li><strong>نظرية الباقي:</strong> P(c).</li><li><strong>نظرية العامل:</strong> P(c)=0.</li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">P(x) = (x−c)Q(x) + P(c)</div><div class="example"><strong>مثال:</strong> P(x)=x³−2x+4 ⇒ P(2)=8.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>كثيرة الحدود عبارة من حدود جبرية، درجتها أعلى أس. نجمع الحدود المتشابهة ونجمع الأسس عند الضرب. نظرية الباقي: الباقي من القسمة على (x−c) هو P(c). نظرية العامل: (x−c) عامل إذا وفقط إذا كان P(c)=0. القسمة التركيبية طريقة مختصرة للقسمة على (x−c).</p>`,
+        practice:[
+          {q:"درجة 4x³−2x+1:",options:["1","2","3","4"],answer:2,solution:"أعلى أس = 3."},
+          {q:"الباقي من P(x) على (x−c):",options:["P(0)","P(c)","P(x)","c"],answer:1,solution:"نظرية الباقي."},
+          {q:"(x−c) عامل إذا:",options:["P(c)=1","P(c)=0","P(0)=c","P(x)=c"],answer:1,solution:"نظرية العامل."},
+          {q:"القسمة التركيبية على:",options:["x²+1","x−c","x+c²","2x"],answer:1,solution:"تستخدم للقسمة على (x−c)."},
+          {q:"P(2) إذا P(x)=x²−4:",options:["0","4","−4","2"],answer:0,solution:"4−4=0."},
+          {q:"أصفار كثيرة الحدود:",options:["قيم x التي P(x)=0","قيم y","المعاملات","الدرجة"],answer:0,solution:"جذور الدالة."},
+          {q:"(x+2)(x−3):",options:["x²−x−6","x²+x−6","x²−6","x²+6"],answer:0,solution:"فك الأقواس."},
+          {q:"درجة x⁵+x²:",options:["2","3","5","7"],answer:2,solution:"أعلى أس = 5."},
+          {q:"الباقي من x²+1 على (x−1):",options:["0","1","2","3"],answer:2,solution:"P(1)=2."},
+          {q:"من عوامل x²−9:",options:["(x−3)(x+3)","(x−9)(x+1)","(x−3)²","x²+9"],answer:0,solution:"فرق مربعين."}
+        ]
+      },
+      { id:"m4", title:"الفصل الرابع: العلاقات والدوال العكسية والجذرية",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>العكسية f⁻¹.</strong></li><li><strong>شرط:</strong> الدالة أحادية.</li><li><strong>التمثيل:</strong> انعكاس حول y=x.</li><li><strong>الأسس النسبية.</strong></li><li><strong>المعادلات الجذرية.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">f⁻¹(f(x)) = x</div><div class="example"><strong>مثال:</strong> f(x)=2x+1 ⇒ f⁻¹(x)=(x−1)/2.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الدالة العكسية تعكس عملية f، وتوجد فقط إذا كانت الدالة أحادية (اختبار الخط الأفقي). نجد العكس بتبديل x و y وحل المعادلة. الدوال الجذرية تحتوي جذوراً، ومجال √x هو x≥0، ونحل المعادلات الجذرية بعزل الجذر ثم التربيع مع التحقق من الحلول الدخيلة.</p>`,
+        practice:[
+          {q:"شرط وجود العكس:",options:["مربعة","أحادية","خطية","زوجية"],answer:1,solution:"واحد لواحد."},
+          {q:"تمثيل العكس:",options:["انعكاس حول y=x","حول x","حول y","إزاحة"],answer:0,solution:"انعكاس حول y=x."},
+          {q:"عكس f(x)=2x+1:",options:["(x−1)/2","2x−1","(x+1)/2","x/2+1"],answer:0,solution:"بدّل x و y."},
+          {q:"x^(1/n):",options:["nx","ⁿ√x","xⁿ","1/x"],answer:1,solution:"جذر نوني."},
+          {q:"مجال √x:",options:["x>0","x≥0","x<0","جميع الأعداد"],answer:1,solution:"الجذر التربيعي يحتاج x≥0."},
+          {q:"ⁿ√x إذا n زوجي:",options:["جميع الأعداد","x≥0","x<0","لا شرط"],answer:1,solution:"x≥0."},
+          {q:"حل √(x−2)=3:",options:["x=11","x=9","x=7","x=5"],answer:0,solution:"x−2=9 ⇒ x=11."},
+          {q:"x^(2/3):",options:["(³√x)²","³√(x²)","x²/3","3x²"],answer:1,solution:"³√(x²)."},
+          {q:"f(2)=5 ⇒ f⁻¹(5)=",options:["2","5","0","−2"],answer:0,solution:"عكس القيمة."},
+          {q:"f⁻¹(f(x))=",options:["x","1","0","f(x)"],answer:0,solution:"العكس يعيد القيمة."}
+        ]
+      }
+    ],
+    bank:[
+      {q:"مجال f(x)=2x+3:",options:["الموجبة","السالبة","جميع الأعداد الحقيقية","الصفر"],answer:2},
+      {q:"اختبار الخط الرأسي:",options:["نوع الدالة","هل التمثيل دالة","المدى","المتباينات"],answer:1},
+      {q:"أي مما يلي دالة خطية؟",options:["f(x)=x²","f(x)=3x+5","f(x)=1/x","f(x)=√x"],answer:1},
+      {q:"منطقة حل المتباينات:",options:["الاتحاد","التقاطع","الخطوط","الرؤوس"],answer:1},
+      {q:"f(2) إذا f(x)=3x−1:",options:["5","6","4","7"],answer:0},
+      {q:"محدد [2 1; 3 4]:",options:["5","8","11","−5"],answer:0},
+      {q:"المعكوس يوجد إذا:",options:["det=0","det≠0","مربعة فقط","صفرية"],answer:1},
+      {q:"رتبة (2×3)×(3×4):",options:["2×4","3×3","3×4","2×3"],answer:0},
+      {q:"det([1 0; 0 1]):",options:["0","1","2","−1"],answer:1},
+      {q:"درجة 4x³−2x+1:",options:["1","2","3","4"],answer:2},
+      {q:"(x−c) عامل إذا:",options:["P(c)=1","P(c)=0","P(0)=c","P(x)=c"],answer:1},
+      {q:"P(2) إذا P(x)=x²−4:",options:["0","4","−4","2"],answer:0},
+      {q:"الباقي من x²+1 على (x−1):",options:["0","1","2","3"],answer:2},
+      {q:"من عوامل x²−9:",options:["(x−3)(x+3)","(x−9)(x+1)","(x−3)²","x²+9"],answer:0},
+      {q:"شرط وجود العكس:",options:["مربعة","أحادية","خطية","زوجية"],answer:1},
+      {q:"عكس f(x)=2x+1:",options:["(x−1)/2","2x−1","(x+1)/2","x/2+1"],answer:0},
+      {q:"مجال √x:",options:["x>0","x≥0","x<0","جميع الأعداد"],answer:1},
+      {q:"x^(1/n):",options:["nx","ⁿ√x","xⁿ","1/x"],answer:1},
+      {q:"f⁻¹(f(x))=",options:["x","1","0","f(x)"],answer:0},
+      {q:"حل √(x−2)=3:",options:["x=11","x=9","x=7","x=5"],answer:0}
+    ]
+  },
+
+  arabic: {
+    name:"الكفايات اللغوية 2-1", icon:"📖", tileClass:"tile-arabic",
+    lessons:[
+      { id:"a1", title:"الكفاية النحوية: التوابع والأساليب النحوية",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>التوابع:</strong> العطف، النعت، التوكيد، البدل.</li><li><strong>المنادى:</strong> منصوب أو مبني.</li><li><strong>الاستثناء:</strong> إلا وأخواتها.</li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>الواو: المشاركة، الفاء: التعقب، ثم: التراخي.</p><div class="example"><strong>مثال:</strong> ما حضر إلا محمدٌ ⇒ فاعل.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>التوابع تتبع ما قبلها في الإعراب. المعطوف يتوسط بينه وبين متبوعه حرف عطف. البدل: كل من كل، بعض من كل، اشتمال. التوكيد لفظي ومعنوي. النعت الحقيقي يطابق المنعوت في أربعة أمور. المنادى المضاف والشبيه بالمضاف والنكرة غير المقصودة منصوبة، والعلم المفرد والنكرة المقصودة مبنية في محل نصب. الاستثناء بـ(إلا) له ثلاث حالات، وبغير وسوى وبخلا وعدا وحاشا أحكام خاصة.</p>`,
+        practice:[
+          {q:"حرف يفيد المشاركة المطلقة:",options:["الفاء","ثم","الواو","بل"],answer:2,solution:"الواو."},
+          {q:"(حضر الطالب محمدٌ) نوع البدل:",options:["بعض من كل","اشتمال","كل من كل","توكيد"],answer:2,solution:"مطابق."},
+          {q:"(جاء علي علي) نوع التوكيد:",options:["معنوي","لفظي","بدل","نعت"],answer:1,solution:"تكرار اللفظ."},
+          {q:"(أبلغت المدير نفسَه) نوع التوكيد:",options:["لفظي","معنوي","بدل","عطف"],answer:1,solution:"نفس بشرط الإضافة لضمير."},
+          {q:"(جاء محمدٌ الكريمُ أبوه) نوع النعت:",options:["حقيقي","سببي","بدل","عطف"],answer:1,solution:"سببي."},
+          {q:"شروط النعت الحقيقي:",options:["الإعراب والعدد والتذكير والتعريف","الإعراب فقط","العدد فقط","التعريف فقط"],answer:0,solution:"يطابق في أربعة."},
+          {q:"(يا طالبَ العلم) حكم المنادى:",options:["البناء على الضم","النصب","الرفع","الجر"],answer:1,solution:"مضاف منصوب."},
+          {q:"(يا محمد) حكم المنادى:",options:["النصب","البناء على الضم في محل نصب","الرفع","الجر"],answer:1,solution:"علم مفرد مبني."},
+          {q:"المستثنى في التام المثبت:",options:["واجب النصب","جواز النصب والإتباع","الرفع","الجر"],answer:0,solution:"واجب النصب."},
+          {q:"المستثنى في الناقص المنفي:",options:["واجب النصب","جواز النصب","حسب الموقع","الجر"],answer:2,solution:"مفرغ."}
+        ]
+      },
+      { id:"a2", title:"الكفاية الإملائية: الألف المتطرفة والحذف والزيادة",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الألف المتطرفة:</strong> (ا) أو (ى).</li><li><strong>الألف الفارقة:</strong> بعد واو الجماعة.</li><li><strong>الوصل والفصل.</strong></li><li><strong>الهمزات.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>فتى أصلها ياء ⇒ (ى)، عصا أصلها واو ⇒ (ا).</p><div class="example"><strong>مثال:</strong> (من+ما=مما).</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الألف المتطرفة في الأسماء الثلاثية تُكتب (ى) إذا كان أصلها ياءً، و(ا) إذا كان أصلها واواً. الألف الفارقة تُزاد بعد واو الجماعة للتفريق بينها وبين الواو الأصلية. تُحذف حروف العلة في الجزم. الوصل والفصل قواعد خاصة مثل (من+ما=مما). الهمزات تُكتب حسب أقوى الحركتين.</p>`,
+        practice:[
+          {q:"أصل ألف (فتى):",options:["ياء","واو","ألف","نون"],answer:0,solution:"فتيان."},
+          {q:"أصل ألف (عصا):",options:["واو","ياء","ألف","هاء"],answer:0,solution:"عصوان."},
+          {q:"الألف الفارقة بعد:",options:["واو الجماعة","الألف","الياء","التاء"],answer:0,solution:"كتبوا."},
+          {q:"(من+ما):",options:["مما","منما","من ما","ممما"],answer:0,solution:"مما."},
+          {q:"(عن+ما):",options:["عما","عنما","عن ما","عمما"],answer:0,solution:"عما."},
+          {q:"(إن+ما):",options:["إنما","إن ما","إنما (بكسر)","إنما (بفتح)"],answer:0,solution:"إنما."},
+          {q:"حذف حروف العلة في:",options:["الجزم","الرفع","النصب","الجر"],answer:0,solution:"الفعل المجزوم."},
+          {q:"(لم يخشَ) حذفت:",options:["حرف علة في فعل مجزوم","ألف أصلية","زائدة","للفصل"],answer:0,solution:"مجزوم بلم."},
+          {q:"أي كلمة ألفها (ى):",options:["عصا","فتى","دعا","سما"],answer:1,solution:"فتى."},
+          {q:"الهمزة المتوسطة:",options:["على حرف يناسب أقوى الحركتين","الألف دائماً","الواو دائماً","الياء دائماً"],answer:0,solution:"أقوى الحركتين."}
+        ]
+      },
+      { id:"a3", title:"الكفاية القرائية: القراءة التحليلية الناقدة",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>عناصر الفعل القرائي.</strong></li><li><strong>مستويات القراءة:</strong> حرفي، تفسيري، نقدي، إبداعي.</li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>القراءة النقدية تميز بين الرأي والحقيقة.</p><div class="example"><strong>مثال:</strong> (القراءة غذاء العقل) حقيقة يساندها الدليل.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>القراءة التحليلية الناقدة عملية متعددة المستويات: الحرفي للفهم المباشر، والتفسيري لاستنتاج المعاني الضمنية، والنقدي لتقييم الآراء، والإبداعي لإنتاج أفكار جديدة. من عناصر الفعل القرائي: القارئ والنص والقصد والسياق. خطوات القراءة التحليلية: المسح الأولي، تحديد الأفكار، تحليل الأسلوب، استخلاص المعاني، إصدار الحكم.</p>`,
+        practice:[
+          {q:"من عناصر الفعل القرائي:",options:["القارئ والنص والقصد والسياق","المعجم والصرف","القواعد والإملاء","الأرقام"],answer:0,solution:"عناصر أربعة."},
+          {q:"القراءة التي تعنى بالمعنى المباشر:",options:["الحرفية","التفسيرية","النقدية","الإبداعية"],answer:0,solution:"الحرفية."},
+          {q:"القراءة التي تستنتج المعاني الضمنية:",options:["التفسيرية","الحرفية","النقدية","الإبداعية"],answer:0,solution:"التفسيرية."},
+          {q:"القراءة التي تقيم الآراء:",options:["النقدية","الحرفية","التفسيرية","الإبداعية"],answer:0,solution:"النقدية."},
+          {q:"القراءة التي تنتج أفكاراً جديدة:",options:["الإبداعية","الحرفية","التفسيرية","النقدية"],answer:0,solution:"الإبداعية."},
+          {q:"القراءة التحليلية تشمل:",options:["الحرفية والتفسيرية والنقدية","الحرفية فقط","النقدية فقط","الإبداعية فقط"],answer:0,solution:"ثلاثة مستويات."},
+          {q:"السياق يعني:",options:["الظروف المحيطة بالنص","نوع الخط","لون الورق","عدد الصفحات"],answer:0,solution:"ظروف النص."},
+          {q:"القصد يعني:",options:["هدف الكاتب","عدد الكلمات","نوع القافية","حجم الكتاب"],answer:0,solution:"هدف الكاتب."},
+          {q:"القراءة الناقدة تعتمد على:",options:["التمييز بين الرأي والحقيقة","الحفظ","النقل","التلخيص"],answer:0,solution:"التمييز بينهما."},
+          {q:"المعنى الضمني:",options:["ما يفهم من السياق دون تصريح","المعنى الحرفي","المعجمي","الصرفي"],answer:0,solution:"غير مباشر."}
+        ]
+      },
+      { id:"a4", title:"كفاية الاتصال الكتابي: الكتابة العلمية والبرهنة",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الوصف العلمي.</strong></li><li><strong>البرهنة.</strong></li><li><strong>مناهج البرهان:</strong> الاستقراء، الاستنتاج، القياس.</li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>الاستقراء: من الخاص إلى العام.</p><div class="example"><strong>مثال:</strong> المقدمة والعرض والخاتمة.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الكتابة العلمية تعتمد على الدقة والموضوعية وتخلو من العاطفة والمبالغة. خطواتها: تحديد الموضوع، جمع المعلومات، ترتيب الأفكار، المسودة، المراجعة. البرهنة إثبات القضية بالأدلة. مناهج البرهان: الاستقراء (من الخاص إلى العام)، الاستنتاج (من العام إلى الخاص)، القياس (إلحاق الجزئي بالكلي).</p>`,
+        practice:[
+          {q:"الوصف العلمي:",options:["وصف دقيق للظواهر","سرد القصص","وصف المشاعر","كتابة الشعر"],answer:0,solution:"دقيق وموضوعي."},
+          {q:"البرهنة:",options:["إثبات القضية بالأدلة","سرد القصة","وصف المشاعر","كتابة الشعر"],answer:0,solution:"إثبات بالأدلة."},
+          {q:"من الخاص إلى العام:",options:["الاستقراء","الاستنتاج","القياس","التحليل"],answer:0,solution:"استقراء."},
+          {q:"من العام إلى الخاص:",options:["الاستنتاج","الاستقراء","القياس","التحليل"],answer:0,solution:"استنتاج."},
+          {q:"القياس:",options:["إلحاق الجزئي بالكلي","الخاص إلى العام","العام إلى الخاص","التحليل"],answer:0,solution:"جزئي بالكلي."},
+          {q:"خطوات النص العلمي:",options:["المقدمة والعرض والخاتمة","العنوان فقط","الخاتمة فقط","العرض فقط"],answer:0,solution:"ثلاث خطوات."},
+          {q:"الكتابة العلمية تعتمد على:",options:["الدقة والموضوعية","العاطفة","الخيال","المبالغة"],answer:0,solution:"الدقة."},
+          {q:"المقدمات المنطقية:",options:["الحقائق والأسباب","النتيجة","الخاتمة","العنوان"],answer:0,solution:"ما تستند إليه النتيجة."},
+          {q:"من أدوات الربط العلمي:",options:["بما أن، إذن، لذلك","يا، أيا","واو، فاء","هل، من"],answer:0,solution:"أدوات ربط منطقية."},
+          {q:"النص العلمي يخلو من:",options:["المبالغة والعاطفة","الدقة","الموضوعية","الأدلة"],answer:0,solution:"يبتعد عن العاطفة."}
+        ]
+      },
+      { id:"a5", title:"كفاية التواصل الشفهي: التواصل الإقناعي",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>التواصل الإقناعي.</strong></li><li><strong>الأنماط الإدراكية:</strong> بصري، سمعي، شعوري.</li><li><strong>أساليب الإثبات.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>المستمع البصري يقتنع بالصور والرسوم.</p><div class="example"><strong>مثال:</strong> التعليل، التعميم، المقارنة، القياس.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>التواصل الإقناعي يهدف إلى التأثير في الآخرين لتغيير رأيهم أو سلوكهم. يعتمد على الحجة والدليل، ويراعي الأنماط الإدراكية للمستمع (بصري: الصور، سمعي: الشرح، شعوري: المشاعر). من أساليب الإثبات: التعليل، التعميم، التجزئ، المقارنة، القياس. من صفات المتحدث الناجح: الثقة، الصدق، الوضوح، اللباقة.</p>`,
+        practice:[
+          {q:"التواصل الإقناعي:",options:["التأثير في الآخرين","نقل المعلومات فقط","سرد القصص","وصف المشاعر"],answer:0,solution:"التأثير."},
+          {q:"المستمع البصري:",options:["يقتنع بالصور","بالكلام","بالمشاعر","بالصوت"],answer:0,solution:"الصور والرسوم."},
+          {q:"المستمع السمعي:",options:["بالكلام والشرح","بالصور","بالمشاعر","بالأحاسيس"],answer:0,solution:"الشرح والكلام."},
+          {q:"المستمع الشعوري:",options:["بالمشاعر","بالصور","بالكلام","بالأرقام"],answer:0,solution:"المشاعر."},
+          {q:"من أساليب الإثبات:",options:["التعليل والتعميم والمقارنة","الوصف والسرد","الحوار والجدل","الترجمة"],answer:0,solution:"أساليب منطقية."},
+          {q:"الإثبات بالتعليل:",options:["بيان السبب","سرد القصة","وصف المشاعر","رسم المنحنى"],answer:0,solution:"بيان السبب."},
+          {q:"الإثبات بالتعميم:",options:["من أمثلة إلى قاعدة","من قاعدة إلى أمثلة","مقارنة","قياس"],answer:0,solution:"أمثلة ← قاعدة."},
+          {q:"الإثبات بالمقارنة:",options:["الموازنة بين طرفين","بيان السبب","التعميم","القياس"],answer:0,solution:"مقارنة طرفين."},
+          {q:"من صفات المتحدث الناجح:",options:["الثقة والصدق والوضوح","الغموض","التردد","التعالي"],answer:0,solution:"ثقة وصدق."},
+          {q:"عناصر التواصل الإقناعي:",options:["المرسل والرسالة والمستقبل","المعجم والصرف","القواعد والإملاء","الأرقام"],answer:0,solution:"ثلاثة عناصر."}
+        ]
+      }
+    ],
+    bank:[
+      {q:"حرف يفيد المشاركة المطلقة:",options:["الفاء","ثم","الواو","بل"],answer:2},
+      {q:"(حضر الطالب محمدٌ) نوع البدل:",options:["بعض من كل","اشتمال","كل من كل","توكيد"],answer:2},
+      {q:"(جاء علي علي) نوع التوكيد:",options:["معنوي","لفظي","بدل","نعت"],answer:1},
+      {q:"(جاء محمدٌ الكريمُ أبوه) نوع النعت:",options:["حقيقي","سببي","بدل","عطف"],answer:1},
+      {q:"(يا طالبَ العلم) حكم المنادى:",options:["البناء على الضم","النصب","الرفع","الجر"],answer:1},
+      {q:"المستثنى في التام المثبت:",options:["واجب النصب","جواز النصب والإتباع","الرفع","الجر"],answer:0},
+      {q:"أصل ألف (فتى):",options:["ياء","واو","ألف","نون"],answer:0},
+      {q:"(من+ما):",options:["مما","منما","من ما","ممما"],answer:0},
+      {q:"(إن+ما):",options:["إنما","إن ما","إنما (بكسر)","إنما (بفتح)"],answer:0},
+      {q:"القراءة التي تعنى بالمعنى المباشر:",options:["الحرفية","التفسيرية","النقدية","الإبداعية"],answer:0},
+      {q:"القراءة التي تقيم الآراء:",options:["النقدية","الحرفية","التفسيرية","الإبداعية"],answer:0},
+      {q:"من عناصر الفعل القرائي:",options:["القارئ والنص والقصد والسياق","المعجم والصرف","القواعد","الأرقام"],answer:0},
+      {q:"البرهنة:",options:["إثبات القضية بالأدلة","سرد القصة","وصف المشاعر","كتابة الشعر"],answer:0},
+      {q:"من الخاص إلى العام:",options:["الاستقراء","الاستنتاج","القياس","التحليل"],answer:0},
+      {q:"خطوات النص العلمي:",options:["المقدمة والعرض والخاتمة","العنوان فقط","الخاتمة فقط","العرض فقط"],answer:0},
+      {q:"المستمع البصري:",options:["يقتنع بالصور","بالكلام","بالمشاعر","بالصوت"],answer:0},
+      {q:"من أساليب الإثبات:",options:["التعليل والتعميم والمقارنة","الوصف والسرد","الحوار والجدل","الترجمة"],answer:0},
+      {q:"الإثبات بالتعليل:",options:["بيان السبب","سرد القصة","وصف المشاعر","رسم المنحنى"],answer:0},
+      {q:"من صفات المتحدث الناجح:",options:["الثقة والصدق والوضوح","الغموض","التردد","التعالي"],answer:0},
+      {q:"عناصر التواصل الإقناعي:",options:["المرسل والرسالة والمستقبل","المعجم والصرف","القواعد","الأرقام"],answer:0}
+    ]
+  },
+
+  english: {
+    name:"اللغة الإنجليزية MegaGoal 2", icon:"🌐", tileClass:"tile-english",
+    lessons:[
+      { id:"e1", title:"Unit 1: Connected by Technology",
+        important:`<h4>🔑 Key Points</h4><ul><li><strong>Auxiliary verbs:</strong> do/have/be.</li><li><strong>Comparative & superlative.</strong></li><li><strong>have/get something done.</strong></li></ul>`,
+        summary:`<h4>📋 Summary</h4><p>Technology connects people worldwide.</p><div class="formula">needs + to be + past participle</div><div class="example"><strong>Example:</strong> I had my phone fixed.</div>`,
+        detailed:`<h3>📖 الشرح بالعربية</h3><p>نتعلم التحدث عن التكنولوجيا ووسائل التواصل، وكيف نسأل ونؤكد المعلومات. الأفعال المساعدة (do/have/be) لتكوين السؤال والنفي والأزمنة. المقارنة والتفضيل: bigger/the biggest. needs to be done تعني أن شيئاً يحتاج إصلاحاً، وhave/get something done تعني أنك تطلب من غيرك فعل شيء لك.</p>`,
+        practice:[
+          {q:"She has her car ___ every month.",options:["washed","wash","washing","to wash"],answer:0,solution:"have+object+past participle."},
+          {q:"This is the ___ movie I have ever seen.",options:["interesting","more interesting","most interesting","less interesting"],answer:2,solution:"Superlative."},
+          {q:"___ you like to join us?",options:["Do","Does","Would","Are"],answer:2,solution:"Polite invitation."},
+          {q:"The window needs ___ .",options:["to fix","fixing","fixed","fix"],answer:1,solution:"need+gerund."},
+          {q:"I'm ___ in learning new technology.",options:["interest","interesting","interested","interests"],answer:2,solution:"-ed adjective."},
+          {q:"She is ___ than her sister.",options:["tall","taller","tallest","more tall"],answer:1,solution:"Comparative."},
+          {q:"___ he like coffee?",options:["Do","Does","Is","Are"],answer:1,solution:"Does+base."},
+          {q:"He needs ___ the report.",options:["finish","to finish","finishing","finished"],answer:1,solution:"need+infinitive."},
+          {q:"This app is ___ than that one.",options:["useful","more useful","most useful","usefuller"],answer:1,solution:"Comparative."},
+          {q:"He was ___ by the news.",options:["amaze","amazing","amazed","amazes"],answer:2,solution:"-ed adjective."}
+        ]
+      },
+      { id:"e2", title:"Unit 2: Crime Doesn't Pay",
+        important:`<h4>🔑 Key Points</h4><ul><li><strong>Passive voice.</strong></li><li><strong>Past perfect.</strong></li><li><strong>Past progressive.</strong></li><li><strong>Used to / would.</strong></li></ul>`,
+        summary:`<h4>📋 Summary</h4><div class="formula">The thief was arrested.</div><div class="example"><strong>Example:</strong> He had escaped before the police arrived.</div>`,
+        detailed:`<h3>📖 الشرح بالعربية</h3><p>نتحدث عن الجرائم والعقوبات. المبني للمجهول be+past participle. الماضي التام had+past participle لحدث وقع قبل آخر. الماضي المستمر was/were+V-ing. used to/would للتعبير عن عادات الماضي.</p>`,
+        practice:[
+          {q:"The robber ___ by the police last night.",options:["arrested","was arrested","has arrested","is arresting"],answer:1,solution:"Passive past."},
+          {q:"By the time we got there, the thief ___ .",options:["escaped","had escaped","has escaped","was escaping"],answer:1,solution:"Past perfect."},
+          {q:"I ___ play football when I was young.",options:["used to","use to","am used to","was used to"],answer:0,solution:"Used to+base."},
+          {q:"He ___ TV when the phone rang.",options:["watched","was watching","has watched","watches"],answer:1,solution:"Past progressive."},
+          {q:"The money ___ stolen yesterday.",options:["is","was","has","were"],answer:1,solution:"Passive."},
+          {q:"The crime ___ before the police arrived.",options:["happened","had happened","was happening","happens"],answer:1,solution:"Past perfect."},
+          {q:"She ___ to be a lawyer.",options:["used","use","using","uses"],answer:0,solution:"Used to."},
+          {q:"By 2020, the case ___ closed.",options:["was","had been","is","has been"],answer:1,solution:"Past perfect passive."},
+          {q:"My grandfather ___ tell us stories.",options:["would","will","can","may"],answer:0,solution:"Would for past habit."},
+          {q:"The evidence was ___ by the detective.",options:["examine","examining","examined","examines"],answer:2,solution:"Past participle."}
+        ]
+      },
+      { id:"e3", title:"Unit 3: Far and Away",
+        important:`<h4>🔑 Key Points</h4><ul><li><strong>Adverbs of degree.</strong></li><li><strong>Future with be going to / will.</strong></li><li><strong>Information questions.</strong></li></ul>`,
+        summary:`<h4>📋 Summary</h4><div class="formula">be going to + base verb</div><div class="example"><strong>Example:</strong> We're going to visit Dubai next summer.</div>`,
+        detailed:`<h3>📖 الشرح بالعربية</h3><p>نتحدث عن السفر والفنادق وطلب الخدمات. be going to لخطة مسبقة، وwill لقرار لحظي أو توقع. ظروف الدرجة: very/too/enough.</p>`,
+        practice:[
+          {q:"I think it ___ rain tomorrow.",options:["will","is going to","shall","would"],answer:0,solution:"Prediction."},
+          {q:"We ___ travel next week; we already bought tickets.",options:["will","are going to","were","have"],answer:1,solution:"Prior plan."},
+          {q:"The hotel is ___ expensive.",options:["too","very much","enough","much"],answer:0,solution:"Too+adj."},
+          {q:"___ did you stay in Paris?",options:["How long","How many","What long","Where long"],answer:0,solution:"Duration."},
+          {q:"The room is not big ___ for four people.",options:["too","enough","much","very"],answer:1,solution:"Adj+enough."},
+          {q:"___ is your flight?",options:["When","Where","What","Who"],answer:0,solution:"Time question."},
+          {q:"I'll ___ visit you soon.",options:["will","be","have","being"],answer:1,solution:"will be."},
+          {q:"We are going to ___ a tour.",options:["taking","take","took","takes"],answer:1,solution:"Be going to+base."},
+          {q:"She is looking ___ her passport.",options:["for","after","up","to"],answer:0,solution:"Look for."},
+          {q:"___ far is the airport?",options:["How","What","Where","When"],answer:0,solution:"How far."}
+        ]
+      },
+      { id:"e4", title:"Unit 4: TV Around the World",
+        important:`<h4>🔑 Key Points</h4><ul><li><strong>Direct & indirect objects.</strong></li><li><strong>To / for.</strong></li><li><strong>Articles.</strong></li><li><strong>Relative pronouns.</strong></li></ul>`,
+        summary:`<h4>📋 Summary</h4><div class="formula">who (people), which (things), where (places)</div><div class="example"><strong>Example:</strong> The program that I watched was interesting.</div>`,
+        detailed:`<h3>📖 الشرح بالعربية</h3><p>نتحدث عن البرامج التلفزيونية والمهرجانات. المفعول المباشر وغير المباشر مع to/for. الضمائر الموصولة who/which/that/whose/where.</p>`,
+        practice:[
+          {q:"She gave the book ___ me.",options:["to","for","at","with"],answer:0,solution:"Give+DO+to+IO."},
+          {q:"The man ___ lives next door is a teacher.",options:["which","who","whose","where"],answer:1,solution:"Who for people."},
+          {q:"This is the house ___ I grew up.",options:["which","who","where","whose"],answer:2,solution:"Where for places."},
+          {q:"I bought a present ___ my sister.",options:["to","for","at","with"],answer:1,solution:"Buy+DO+for+IO."},
+          {q:"The film ___ we watched was great.",options:["which","who","whose","where"],answer:0,solution:"Which for things."},
+          {q:"This is the girl ___ won the prize.",options:["which","who","whose","where"],answer:1,solution:"Who subject."},
+          {q:"This is the boy ___ mother is a doctor.",options:["which","who","whose","where"],answer:2,solution:"Whose possession."},
+          {q:"The place ___ we stayed was lovely.",options:["which","who","where","whose"],answer:2,solution:"Where."},
+          {q:"The day ___ we met was special.",options:["which","who","when","where"],answer:2,solution:"When for time."},
+          {q:"The book ___ is on the table is mine.",options:["which","who","whose","where"],answer:0,solution:"Which subject."}
+        ]
+      },
+      { id:"e5", title:"Unit 5: Working 9 to 5",
+        important:`<h4>🔑 Key Points</h4><ul><li><strong>Subjunctive.</strong></li><li><strong>I'd like you + infinitive.</strong></li><li><strong>Tag questions.</strong></li></ul>`,
+        summary:`<h4>📋 Summary</h4><div class="formula">suggest/recommend/insist + that + base verb</div><div class="example"><strong>Example:</strong> I suggest that she take a break.</div>`,
+        detailed:`<h3>📖 الشرح بالعربية</h3><p>نتحدث عن الوظائف والطلبات والالتزام. بعد suggest/recommend/insist نستخدم المصدر بدون to. I'd like you+to+فعل. الأسئلة الذيلية.</p>`,
+        practice:[
+          {q:"The doctor suggested that he ___ more rest.",options:["gets","get","getting","got"],answer:1,solution:"Subjunctive base verb."},
+          {q:"You're a teacher, ___ ?",options:["aren't you","don't you","isn't it","are you"],answer:0,solution:"Tag to be."},
+          {q:"I'd like you ___ the report.",options:["finish","to finish","finishing","finished"],answer:1,solution:"Would like+obj+inf."},
+          {q:"She doesn't like coffee, ___ ?",options:["does she","doesn't she","is she","isn't she"],answer:0,solution:"Negative→positive tag."},
+          {q:"I suggest that she ___ a break.",options:["takes","take","taking","took"],answer:1,solution:"Subjunctive."},
+          {q:"They want us ___ the meeting.",options:["attend","to attend","attending","attended"],answer:1,solution:"Want+obj+inf."},
+          {q:"You work here, ___ ?",options:["don't you","do you","aren't you","are you"],answer:0,solution:"Tag."},
+          {q:"She insisted that he ___ the truth.",options:["tells","tell","telling","told"],answer:1,solution:"Subjunctive."},
+          {q:"It's a nice day, ___ ?",options:["isn't it","is it","doesn't it","does it"],answer:0,solution:"Tag."},
+          {q:"I'd like her ___ the letter.",options:["write","to write","writing","wrote"],answer:1,solution:"Would like+obj+inf."}
+        ]
+      },
+      { id:"e6", title:"Unit 6: Going Green",
+        important:`<h4>🔑 Key Points</h4><ul><li><strong>Gerunds after verbs.</strong></li><li><strong>Infinitives after verbs.</strong></li><li><strong>Conditionals.</strong></li><li><strong>I'd rather.</strong></li></ul>`,
+        summary:`<h4>📋 Summary</h4><div class="formula">Enjoy + V-ing | Decide + to + V</div><div class="example"><strong>Example:</strong> If we recycle more, we will reduce waste.</div>`,
+        detailed:`<h3>📖 الشرح بالعربية</h3><p>نتحدث عن البيئة والمسؤولية البيئية. بعد enjoy/avoid/mind نستخدم V-ing، وبعد decide/hope/promise نستخدم to+مصدر. الجملة الشرطية الأولى If+مضارع, will+مصدر.</p>`,
+        practice:[
+          {q:"I enjoy ___ in the park.",options:["walk","to walk","walking","walked"],answer:2,solution:"Enjoy+gerund."},
+          {q:"She decided ___ a new car.",options:["buying","to buy","buy","bought"],answer:1,solution:"Decide+inf."},
+          {q:"If it rains, we ___ stay home.",options:["will","would","are","were"],answer:0,solution:"First conditional."},
+          {q:"I'd rather ___ tea than coffee.",options:["drink","drinking","to drink","drank"],answer:0,solution:"Would rather+base."},
+          {q:"He avoids ___ junk food.",options:["eat","to eat","eating","eats"],answer:2,solution:"Avoid+gerund."},
+          {q:"They hope ___ the prize.",options:["win","to win","winning","won"],answer:1,solution:"Hope+inf."},
+          {q:"If you heat water, it ___ boil.",options:["will","would","is","were"],answer:0,solution:"First conditional."},
+          {q:"She promised ___ me.",options:["call","to call","calling","called"],answer:1,solution:"Promise+inf."},
+          {q:"If we recycle, we ___ waste.",options:["will reduce","would reduce","reduce","reduced"],answer:0,solution:"First conditional."},
+          {q:"They plan ___ a new park.",options:["build","to build","building","built"],answer:1,solution:"Plan+inf."}
+        ]
+      },
+      { id:"e7", title:"Unit 7: There's No Place Like Home",
+        important:`<h4>🔑 Key Points</h4><ul><li><strong>Adjective order.</strong></li><li><strong>Too and enough.</strong></li><li><strong>Requests and offers.</strong></li></ul>`,
+        summary:`<h4>📋 Summary</h4><div class="formula">opinion→size→age→shape→color→origin→material</div><div class="example"><strong>Example:</strong> The apartment is too small.</div>`,
+        detailed:`<h3>📖 الشرح بالعربية</h3><p>نتحدث عن المنزل ونصف الأشياء. ترتيب الصفات: الرأي، الحجم، العمر، الشكل، اللون، الأصل، المادة. too+صفة (أكثر من اللازم)، صفة+enough (كافٍ).</p>`,
+        practice:[
+          {q:"She bought a ___ table.",options:["wooden round big","big round wooden","round big wooden","wooden big round"],answer:1,solution:"Size→shape→material."},
+          {q:"The room is ___ small for five people.",options:["enough","too","very much","much"],answer:1,solution:"Too+adj."},
+          {q:"He isn't old ___ to drive.",options:["too","enough","much","very"],answer:1,solution:"Adj+enough."},
+          {q:"Which is correct order?",options:["new nice house","nice new house","house new nice","new house nice"],answer:1,solution:"Opinion before age."},
+          {q:"The bag is ___ heavy to carry.",options:["too","enough","very","much"],answer:0,solution:"Too+adj."},
+          {q:"She has ___ money to buy the car.",options:["too","enough","very","much"],answer:1,solution:"Enough."},
+          {q:"The tea is ___ hot.",options:["too","enough","much","very"],answer:0,solution:"Too."},
+          {q:"The box is ___ heavy for me.",options:["too","enough","much","very"],answer:0,solution:"Too."},
+          {q:"They have ___ food for everyone.",options:["too","enough","much","very"],answer:1,solution:"Enough."},
+          {q:"The room isn't ___ for six people.",options:["too","enough big","big enough","very"],answer:2,solution:"Big enough."}
+        ]
+      },
+      { id:"e8", title:"Unit 8: The Sporting Life",
+        important:`<h4>🔑 Key Points</h4><ul><li><strong>Gerunds as subjects.</strong></li><li><strong>Superlative + present perfect.</strong></li><li><strong>Present perfect progressive.</strong></li><li><strong>Adverbs of manner.</strong></li></ul>`,
+        summary:`<h4>📋 Summary</h4><div class="formula">have/has been + V-ing</div><div class="example"><strong>Example:</strong> I have been playing tennis for five years.</div>`,
+        detailed:`<h3>📖 الشرح بالعربية</h3><p>نتحدث عن الرياضة والأولمبياد. المصدر كفاعل: Swimming is fun. التفضيل+المضارع التام: the best game I have ever seen. المضارع التام المستمر have been+V-ing. ظروف الحال: well/quickly.</p>`,
+        practice:[
+          {q:"___ is my favorite sport.",options:["Swim","Swimming","To swim","Swam"],answer:1,solution:"Gerund subject."},
+          {q:"She has been ___ for two hours.",options:["run","running","runs","ran"],answer:1,solution:"Present perfect progressive."},
+          {q:"This is the best game I ___ .",options:["have ever seen","saw","see","was seeing"],answer:0,solution:"Superlative+present perfect."},
+          {q:"He plays football ___ .",options:["good","well","better","best"],answer:1,solution:"Adverb: well."},
+          {q:"He has been ___ since morning.",options:["study","studying","studied","studies"],answer:1,solution:"Present perfect progressive."},
+          {q:"She sings ___ .",options:["beautiful","beautifully","beauty","beautify"],answer:1,solution:"Adverb."},
+          {q:"How long ___ you been playing?",options:["do","have","did","are"],answer:1,solution:"Present perfect."},
+          {q:"This is the tallest building I ___ .",options:["have ever seen","saw","see","was seeing"],answer:0,solution:"Superlative."},
+          {q:"He drives ___ .",options:["careful","carefully","care","carefulness"],answer:1,solution:"Adverb."},
+          {q:"She speaks English ___ .",options:["fluent","fluently","fluency","fluentness"],answer:1,solution:"Adverb."}
+        ]
+      },
+      { id:"e9", title:"Unit 9: Laugh Out Loud",
+        important:`<h4>🔑 Key Points</h4><ul><li><strong>-ed vs -ing adjectives.</strong></li><li><strong>Get + adjective.</strong></li><li><strong>The...the...</strong></li><li><strong>So...that.</strong></li><li><strong>Modals.</strong></li></ul>`,
+        summary:`<h4>📋 Summary</h4><div class="formula">I am bored | The movie is boring</div><div class="example"><strong>Example:</strong> The more you read, the more you learn.</div>`,
+        detailed:`<h3>📖 الشرح بالعربية</h3><p>نتحدث عن الفكاهة. الصفات -ed للشعور، -ing للسبب. get+صفة. The+مقارنة، the+مقارنة. so+صفة+that. أفعال الاحتمال must/may/might.</p>`,
+        practice:[
+          {q:"I'm ___ with this book.",options:["bore","boring","bored","bores"],answer:2,solution:"-ed for feelings."},
+          {q:"The movie was so ___ that we laughed.",options:["fun","funny","funnily","funnier"],answer:1,solution:"So+adj+that."},
+          {q:"The more you practice, the ___ you get.",options:["good","better","best","well"],answer:1,solution:"The+comparative."},
+          {q:"He ___ be tired after the long trip.",options:["must","can","will","shall"],answer:0,solution:"Deduction."},
+          {q:"She was ___ by the news.",options:["excite","exciting","excited","excites"],answer:2,solution:"-ed."},
+          {q:"The more you read, the ___ you learn.",options:["much","more","most","many"],answer:1,solution:"Comparative."},
+          {q:"I'm ___ in learning new things.",options:["interest","interesting","interested","interests"],answer:2,solution:"-ed."},
+          {q:"The story was ___ .",options:["amused","amusing","amuse","amuses"],answer:1,solution:"-ing."},
+          {q:"The less you eat, the ___ you become.",options:["hungry","hungrier","hungriest","hungrily"],answer:1,solution:"Comparative."},
+          {q:"I'm ___ of spiders.",options:["scare","scary","scared","scares"],answer:2,solution:"-ed."}
+        ]
+      },
+      { id:"e10", title:"Unit 10: You Are What You Eat",
+        important:`<h4>🔑 Key Points</h4><ul><li><strong>Phrasal verbs.</strong></li><li><strong>Count / noncount.</strong></li><li><strong>Quantity expressions.</strong></li><li><strong>Sequence words.</strong></li></ul>`,
+        summary:`<h4>📋 Summary</h4><div class="formula">Count: many/few | Noncount: much/little</div><div class="example"><strong>Example:</strong> First wash. Then chop.</div>`,
+        detailed:`<h3>📖 الشرح بالعربية</h3><p>نتحدث عن الطعام والعادات الغذائية. الأفعال المركبة turn off/look after. المعدود many/few، غير المعدود much/little. كلمات الترتيب First/then/finally.</p>`,
+        practice:[
+          {q:"I need to ___ the light before sleeping.",options:["turn off","turn on","turn up","turn down"],answer:0,solution:"Switch off."},
+          {q:"How ___ sugar do you need?",options:["many","much","few","a few"],answer:1,solution:"Noncount."},
+          {q:"Would you ___ some tea?",options:["like","want","love","prefer"],answer:0,solution:"Polite offer."},
+          {q:"There are ___ apples on the table.",options:["much","a little","a few","little"],answer:2,solution:"Count."},
+          {q:"Please ___ the TV when you leave.",options:["turn off","turn on","turn up","turn down"],answer:0,solution:"Turn off."},
+          {q:"How ___ eggs do you need?",options:["many","much","little","a little"],answer:0,solution:"Count."},
+          {q:"There isn't ___ milk in the fridge.",options:["some","any","many","a few"],answer:1,solution:"Any negative."},
+          {q:"She looked ___ her little brother.",options:["after","at","for","into"],answer:0,solution:"Look after."},
+          {q:"How ___ rice do we need?",options:["many","much","few","a few"],answer:1,solution:"Noncount."},
+          {q:"There are ___ cookies left.",options:["little","a little","few","a few"],answer:3,solution:"Count."}
+        ]
+      },
+      { id:"e11", title:"Unit 11: Amazing Animals",
+        important:`<h4>🔑 Key Points</h4><ul><li><strong>Passive modals.</strong></li><li><strong>Reporting verbs.</strong></li><li><strong>Both/neither/none.</strong></li></ul>`,
+        summary:`<h4>📋 Summary</h4><div class="formula">must be + past participle</div><div class="example"><strong>Example:</strong> It is said that dolphins are intelligent.</div>`,
+        detailed:`<h3>📖 الشرح بالعربية</h3><p>نتحدث عن الحيوانات. المبني للمجهول مع الأفعال الناقصة must be protected. أفعال القول It is said that. both/neither/none.</p>`,
+        practice:[
+          {q:"Endangered species ___ protected.",options:["must be","must","must to be","must is"],answer:0,solution:"Passive modal."},
+          {q:"It ___ that elephants have excellent memory.",options:["is said","says","said","is saying"],answer:0,solution:"Reporting passive."},
+          {q:"___ cats and dogs are popular pets.",options:["Both","Either","Neither","All"],answer:0,solution:"Both...and."},
+          {q:"___ of the animals were harmed.",options:["None","All","Both","Each"],answer:0,solution:"None negative."},
+          {q:"The animals ___ fed every day.",options:["must be","must","must to be","must is"],answer:0,solution:"Passive modal."},
+          {q:"It ___ that dolphins are intelligent.",options:["is believed","believes","believed","is believing"],answer:0,solution:"Reporting passive."},
+          {q:"These animals ___ protected by law.",options:["should be","should","should to be","should is"],answer:0,solution:"Passive modal."},
+          {q:"Wild animals ___ in their natural habitat.",options:["should live","should be lived","should living","should to live"],answer:0,solution:"Active modal."},
+          {q:"___ dogs and cats are mammals.",options:["Both","Either","Neither","All"],answer:0,solution:"Both."},
+          {q:"Endangered animals ___ protected.",options:["can be","can","can to be","can is"],answer:0,solution:"Passive modal."}
+        ]
+      },
+      { id:"e12", title:"Unit 12: What Would You Do?",
+        important:`<h4>🔑 Key Points</h4><ul><li><strong>Hypothetical conditionals.</strong></li><li><strong>As if / as though.</strong></li><li><strong>Future progressive & future perfect.</strong></li><li><strong>Used to vs. be used to.</strong></li></ul>`,
+        summary:`<h4>📋 Summary</h4><div class="formula">If + past, would + base</div><div class="example"><strong>Example:</strong> If I had known, I would have helped.</div>`,
+        detailed:`<h3>📖 الشرح بالعربية</h3><p>نتحدث عن الأخلاق والمواقف الافتراضية. الشرطية الثانية If+ماضٍ, would+مصدر. الثالثة If+ماضٍ تام, would have+past participle. as if/as though. المستقبل المستمر والتام. used to vs be used to.</p>`,
+        practice:[
+          {q:"If I ___ you, I would apologize.",options:["am","was","were","be"],answer:2,solution:"Second conditional."},
+          {q:"If she had studied, she ___ passed.",options:["would","would have","will have","had"],answer:1,solution:"Third conditional."},
+          {q:"By next year, I ___ graduated.",options:["will","will have","have","would have"],answer:1,solution:"Future perfect."},
+          {q:"He behaves as if he ___ the boss.",options:["is","were","was","be"],answer:1,solution:"As if+subjunctive."},
+          {q:"If I ___ rich, I would travel the world.",options:["am","was","were","be"],answer:2,solution:"Second conditional."},
+          {q:"If he had known, he ___ helped.",options:["would","would have","will have","had"],answer:1,solution:"Third conditional."},
+          {q:"This time tomorrow, I ___ flying to London.",options:["will","will be","am","was"],answer:1,solution:"Future progressive."},
+          {q:"She talks as if she ___ everything.",options:["knows","knew","know","knowing"],answer:1,solution:"As if."},
+          {q:"By 2030, Saudi Arabia ___ achieved Vision 2030 goals.",options:["will","will have","has","would have"],answer:1,solution:"Future perfect."},
+          {q:"If I ___ more time, I would visit you.",options:["have","had","has","having"],answer:1,solution:"Second conditional."}
+        ]
+      }
+    ],
+    bank:[
+      {q:"She has her car ___ every month.",options:["washed","wash","washing","to wash"],answer:0},
+      {q:"This is the ___ movie I have ever seen.",options:["interesting","more interesting","most interesting","less interesting"],answer:2},
+      {q:"The window needs ___ .",options:["to fix","fixing","fixed","fix"],answer:1},
+      {q:"The robber ___ by the police last night.",options:["arrested","was arrested","has arrested","is arresting"],answer:1},
+      {q:"By the time we got there, the thief ___ .",options:["escaped","had escaped","has escaped","was escaping"],answer:1},
+      {q:"I ___ play football when I was young.",options:["used to","use to","am used to","was used to"],answer:0},
+      {q:"I think it ___ rain tomorrow.",options:["will","is going to","shall","would"],answer:0},
+      {q:"We ___ travel next week; we already bought tickets.",options:["will","are going to","were","have"],answer:1},
+      {q:"The man ___ lives next door is a teacher.",options:["which","who","whose","where"],answer:1},
+      {q:"She gave the book ___ me.",options:["to","for","at","with"],answer:0},
+      {q:"The doctor suggested that he ___ more rest.",options:["gets","get","getting","got"],answer:1},
+      {q:"You're a teacher, ___ ?",options:["aren't you","don't you","isn't it","are you"],answer:0},
+      {q:"I enjoy ___ in the park.",options:["walk","to walk","walking","walked"],answer:2},
+      {q:"If it rains, we ___ stay home.",options:["will","would","are","were"],answer:0},
+      {q:"She bought a ___ table.",options:["wooden round big","big round wooden","round big wooden","wooden big round"],answer:1},
+      {q:"The room is ___ small for five people.",options:["enough","too","very much","much"],answer:1},
+      {q:"She has been ___ for two hours.",options:["run","running","runs","ran"],answer:1},
+      {q:"I'm ___ with this book.",options:["bore","boring","bored","bores"],answer:2},
+      {q:"I need to ___ the light before sleeping.",options:["turn off","turn on","turn up","turn down"],answer:0},
+      {q:"Endangered species ___ protected.",options:["must be","must","must to be","must is"],answer:0}
+    ]
+  },
+
+  biology: {
+    name:"الأحياء 1-2", icon:"🧬", tileClass:"tile-biology",
+    lessons:[
+      { id:"b1", title:"الفصل الأول: شوكيات الجلد واللافقاريات الحبلية",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>شوكيات الجلد:</strong> بحرية، هيكل كلسي، تماثل شعاعي.</li><li><strong>الجهاز الوعائي المائي.</strong></li><li><strong>اللافقاريات الحبلية:</strong> حبل ظهري عصبي.</li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>نجم البحر يستخدم الجهاز الوعائي المائي في الحركة والغذاء.</p><div class="example"><strong>مثال:</strong> السهيم من اللافقاريات الحبلية.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>شوكيات الجلد لافقاريات بحرية ذات هيكل داخلي كلسي وأشواك، وتماثل شعاعي في البالغة وجانبي في اليرقات. تعتمد على الجهاز الوعائي المائي في الحركة والتغذية والتنفس. أما اللافقاريات الحبلية فتمتلك حبلاً ظهرياً عصبيّاً وشقوقاً بلعومية في مرحلة ما من حياتها، مثل السهيم والغلاليات.</p>`,
+        practice:[
+          {q:"الجهاز الذي يعتمد عليه نجم البحر:",options:["العصبي","الوعائي المائي","الهضمي","التنفسي"],answer:1,solution:"أقدام أنبوبية."},
+          {q:"تماثل شوكيات الجلد البالغة:",options:["جانبي","شعاعي","غير متماثل","ثنائي"],answer:1,solution:"شعاعي."},
+          {q:"الهيكل الداخلي:",options:["غضروفي","كلسي","عظمي","كيتيني"],answer:1,solution:"صفائح كلسية."},
+          {q:"من اللافقاريات الحبلية:",options:["نجم البحر","السهيم","قنفذ البحر","خيار البحر"],answer:1,solution:"السهيم."},
+          {q:"يرقات شوكيات الجلد:",options:["شعاعي","جانبي","غير متماثل","عديم"],answer:1,solution:"جانبي."},
+          {q:"الحبل الظهري العصبي:",options:["دائم","في مرحلة ما","غير موجود","في البالغ فقط"],answer:1,solution:"موجود في مرحلة ما."},
+          {q:"المحار يتغذى عليه:",options:["نجم البحر","الضفدع","السلمندر","الحمام"],answer:0,solution:"نجم البحر."},
+          {q:"الزنبق البحري:",options:["شوكيات الجلد","رخويات","أسماك","حشرات"],answer:0,solution:"شوكيات الجلد."},
+          {q:"الجهاز الوعائي المائي مملوء بـ:",options:["الدم","ماء البحر","الهواء","اللمف"],answer:1,solution:"ماء البحر."},
+          {q:"شقوق بلعومية توجد في:",options:["اللافقاريات الحبلية","شوكيات الجلد","المفصليات","الديدان"],answer:0,solution:"اللافقاريات الحبلية."}
+        ]
+      },
+      { id:"b2", title:"الفصل الثاني: الأسماك والبرمائيات",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الأسماك:</strong> خياشيم، زعانف، متغيرة الحرارة.</li><li><strong>المثانة الهوائية.</strong></li><li><strong>البرمائيات:</strong> رئات وجلد رطب، تحول.</li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>الأسماك الغضروفية مثل القرش، والعظمية مثل البلطي.</p><div class="example"><strong>مثال:</strong> الشرغوف يتنفس بالخياشيم.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الأسماك فقاريات مائية تتنفس بالخياشيم ولها زعانف وحراشف وقلب من حجرتين، متغيرة درجة الحرارة. تنقسم إلى لافكية وغضروفية (القرش) وعظمية (البلطي) التي تمتلك مثانة هوائية للطفو. البرمائيات تعيش في الماء واليابسة، جلدها رطب، وتتنفس بالرئات والجلد، وتمر بتحول كامل من بيضة ← شرغوف ← بالغ.</p>`,
+        practice:[
+          {q:"أي مما يلي من الغضروفية؟",options:["القرش","البلطي","السلمون","الكنعد"],answer:0,solution:"القرش."},
+          {q:"وظيفة المثانة الهوائية:",options:["التنفس","الطفو","الهضم","التكاثر"],answer:1,solution:"الطفو."},
+          {q:"تتنفس البرمائيات البالغة:",options:["الخياشيم فقط","الرئات والجلد","الحراشف","الزعانف"],answer:1,solution:"رئات وجلد رطب."},
+          {q:"مراحل تحول الضفدع:",options:["بيضة ← بالغ ← شرغوف","بيضة ← شرغوف ← بالغ","شرغوف ← بيضة ← بالغ","بالغ ← بيضة ← شرغوف"],answer:1,solution:"بيضة ← شرغوف ← بالغ."},
+          {q:"عدد حجرات قلب الأسماك:",options:["1","2","3","4"],answer:1,solution:"حجرتان."},
+          {q:"جلد البرمائيات:",options:["جاف مغطى بالحراشف","رطب وأملس","مغطى بالريش","مغطى بالوبر"],answer:1,solution:"رطب."},
+          {q:"الشرغوف يتنفس بـ:",options:["الرئات","الخياشيم","الجلد","القصبة"],answer:1,solution:"خياشيم."},
+          {q:"الأسماك العظمية مثل:",options:["القرش","البلطي","الشفنين","الورنك"],answer:1,solution:"البلطي."},
+          {q:"الأسماك متغيرة الحرارة أي:",options:["دافئة","باردة","ثابتة","لا تنظم"],answer:1,solution:"باردة الدم."},
+          {q:"السلمندر من:",options:["الأسماك","البرمائيات","الزواحف","الثدييات"],answer:1,solution:"برمائيات."}
+        ]
+      },
+      { id:"b3", title:"الفصل الثالث: الزواحف والطيور",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الزواحف:</strong> جلد جاف بحراشف، بيضة رهلية.</li><li><strong>الطيور:</strong> ريش، عظام مجوفة، ثابتة الحرارة.</li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>البيضة الرهلية تحمي الجنين من الجفاف.</p><div class="example"><strong>مثال:</strong> عظام الطائر مجوفة للطيران.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الزواحف فقاريات أرضية جلدها جاف مغطى بالحراشف، تتنفس بالرئات، متغيرة الحرارة، وتضع بيضة رهلية بقشرة. الطيور فقاريات ذات ريش وأجنحة وعظام مجوفة وأكياس هوائية وعضلات صدر قوية، ثابتة درجة الحرارة (دافئة الدم).</p>`,
+        practice:[
+          {q:"بيضة الزواحف والطيور:",options:["رهلية بقشرة","جيلانينية","عديمة القشرة","مائية"],answer:0,solution:"رهلية."},
+          {q:"من تكيفات الطيران:",options:["عظام ثقيلة","عظام مجوفة وأكياس هوائية","جلد رطب","خياشيم"],answer:1,solution:"مجوفة."},
+          {q:"درجة حرارة الطيور:",options:["متغيرة","ثابتة","تعتمد على الماء","لا تنظم"],answer:1,solution:"ثابتة."},
+          {q:"جلد الزواحف:",options:["رطب","جاف مغطى بالحراشف","ريش","وبر"],answer:1,solution:"جاف بحراشف."},
+          {q:"التمساح من:",options:["البرمائيات","الزواحف","الثدييات","الطيور"],answer:1,solution:"زواحف."},
+          {q:"السلاحف من:",options:["البرمائيات","الزواحف","الأسماك","الثدييات"],answer:1,solution:"زواحف."},
+          {q:"أي مما يلي من الطيور:",options:["الحمام","السحلية","الضفدع","التمساح"],answer:0,solution:"الحمام."},
+          {q:"الزواحف تتنفس بـ:",options:["الخياشيم","الرئات","الجلد","القصبة"],answer:1,solution:"رئات."},
+          {q:"الأكياس الهوائية تساعد في:",options:["الهضم","التنفس وتخفيف الوزن","التكاثر","السمع"],answer:1,solution:"التنفس والوزن."},
+          {q:"البيضة الرهلية توجد في:",options:["الزواحف والطيور","الأسماك فقط","البرمائيات فقط","الثدييات"],answer:0,solution:"الزواحف والطيور."}
+        ]
+      },
+      { id:"b4", title:"الفصل الرابع: الثدييات",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الثدييات:</strong> شعر، غدد لبنية، ثابتة الحرارة.</li><li><strong>أنواع:</strong> وحيدة المسلك، كيسية، مشيمية.</li><li><strong>الحجاب الحاجز.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>الكنغر من الكيسية، وخلد الماء من وحيدة المسلك.</p><div class="example"><strong>مثال:</strong> الثدييات المشيمية أكثر انتشاراً.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الثدييات فقاريات ثابتة درجة الحرارة يغطي أجسامها الشعر وترضع صغارها بالغدد اللبنية، وقلبها رباعي الحجرات. تنقسم إلى وحيدة المسلك (تضع البيض كخلد الماء)، والكيسية (الكنغر)، والمشيمية (معظم الثدييات). الحجاب الحاجز عضلة تفصل التجويفين وتساعد في التنفس.</p>`,
+        practice:[
+          {q:"من خصائص الثدييات:",options:["الريش","الغدد اللبنية والشعر","الحراشف","الخياشيم"],answer:1,solution:"شعر وغدد لبنية."},
+          {q:"الكنغر من الثدييات:",options:["وحيدة المسلك","الكيسية","المشيمية","البحرية"],answer:1,solution:"كيسية."},
+          {q:"خلد الماء من:",options:["وحيدة المسلك","الكيسية","المشيمية","الطائرة"],answer:0,solution:"وحيدة المسلك."},
+          {q:"وظيفة الحجاب الحاجز:",options:["الهضم","التنفس","الدوران","الإخراج"],answer:1,solution:"يساعد في التنفس."},
+          {q:"الثدييات ثابتة الحرارة:",options:["باردة","دافئة","متغيرة","لا تنظم"],answer:1,solution:"دافئة الدم."},
+          {q:"الخفاش من الثدييات:",options:["الطائرة","البحرية","الكيسية","وحيدة المسلك"],answer:0,solution:"طائرة."},
+          {q:"الحوت من الثدييات:",options:["البحرية","الطائرة","الكيسية","وحيدة المسلك"],answer:0,solution:"بحرية."},
+          {q:"الغدد اللبنية:",options:["إفراز الحليب","الهضم","التنفس","الإخراج"],answer:0,solution:"الحليب."},
+          {q:"قلب الثدييات:",options:["2","3","4","1"],answer:2,solution:"رباعي."},
+          {q:"المشيمة وظيفتها:",options:["تغذية الجنين","الهضم","التنفس","الإخراج"],answer:0,solution:"تغذية الجنين."}
+        ]
+      },
+      { id:"b5", title:"الفصل الخامس: مقدمة في النباتات",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>اللابذرية:</strong> أبواغ (حزازيات وسرخسيات).</li><li><strong>الوعائية:</strong> خشب ولحاء.</li><li><strong>البذرية:</strong> معرّاة ومغطاة البذور.</li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>الخشب ينقل الماء، واللحاء ينقل الغذاء.</p><div class="example"><strong>مثال:</strong> الصنوبر معرّاة البذور، والتفاح مغطاة البذور.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>النباتات ذاتية التغذية وجدرانها سليلوزية. النباتات اللابذرية تتكاثر بالأبواغ مثل الحزازيات والسرخسيات. الوعائية تحتوي خشباً (ماء) ولحاءً (غذاء). البذرية تتكاثر بالبذور وتنقسم إلى معرّاة البذور (الصنوبر) ومغطاة البذور (التفاح).</p>`,
+        practice:[
+          {q:"النسيج الذي ينقل الماء:",options:["اللحاء","الخشب","البشرة","الكامبيوم"],answer:1,solution:"الخشب."},
+          {q:"النباتات التي تتكاثر بالأبواغ:",options:["معرّاة البذور","مغطاة البذور","اللابذرية","الوعائية البذرية"],answer:2,solution:"اللابذرية."},
+          {q:"أي مما يلي من معرّاة البذور؟",options:["التفاح","الصنوبر","القمح","الورد"],answer:1,solution:"الصنوبر."},
+          {q:"اللحاء مسؤول عن نقل:",options:["الماء","الأملاح","الغذاء الجاهز","الأكسجين"],answer:2,solution:"الغذاء."},
+          {q:"الحزازيات من:",options:["الوعائية البذرية","اللابذرية","معرّاة البذور","مغطاة البذور"],answer:1,solution:"لابذرية."},
+          {q:"السرخسيات من:",options:["اللابذرية","البذرية","الزهرية","المعرّاة"],answer:0,solution:"لابذرية."},
+          {q:"التفاح من:",options:["معرّاة البذور","مغطاة البذور","اللابذرية","السرخسية"],answer:1,solution:"مغطاة البذور."},
+          {q:"الوعائية تشمل:",options:["الحزازيات","السرخسيات والبذريات","الطحالب","الفطريات"],answer:1,solution:"سرخسيات وبذريات."},
+          {q:"البذرة تحمي:",options:["الجنين","الزهرة","الورقة","الجذر"],answer:0,solution:"الجنين."},
+          {q:"أي مما يلي ليس وعائياً؟",options:["السرخس","الحزاز","الصنوبر","التفاح"],answer:1,solution:"الحزاز."}
+        ]
+      },
+      { id:"b6", title:"الفصل السادس: استجابات النباتات وهرموناتها",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الأوكسين.</strong></li><li><strong>الجبريلينات.</strong></li><li><strong>الإيثيلين.</strong></li><li><strong>حمض الأبسيسيك.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">أوكسين: نمو | جبريلين: إنبات | إيثيلين: نضج | أبسيسيك: إجهاد</div><div class="example"><strong>مثال:</strong> الساق تنحني نحو الضوء بسبب الأوكسين.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>النباتات تستجيب بالانتحاء (الضوئي والأرضي والمائي). الأوكسين ينظم الاستطالة والانتحاء الضوئي. الجبريلينات تشجع الإنبات. الإيثيلين ينظم نضج الثمار وسقوط الأوراق. حمض الأبسيسيك يثبط النمو ويغلق الثغور عند الجفاف.</p>`,
+        practice:[
+          {q:"الهرمون المسؤول عن الانتحاء الضوئي:",options:["الإيثيلين","الأوكسين","الأبسيسيك","الجبريلين"],answer:1,solution:"الأوكسين."},
+          {q:"أي هرمون يشجع نضج الثمار؟",options:["الأوكسين","الجبريلين","الإيثيلين","الأبسيسيك"],answer:2,solution:"الإيثيلين."},
+          {q:"الهرمون الذي يغلق الثغور:",options:["الأوكسين","حمض الأبسيسيك","الجبريلين","الإيثيلين"],answer:1,solution:"الأبسيسيك."},
+          {q:"نمو الساق نحو الضوء:",options:["انتحاء ضوئي موجب","سالب","أرضي","مائي"],answer:0,solution:"موجب."},
+          {q:"الجبريلينات تشجع:",options:["الإنبات","النضج","الذبول","السقوط"],answer:0,solution:"الإنبات."},
+          {q:"الإيثيلين ينظم:",options:["سقوط الأوراق","الإنبات","الانتحاء","امتصاص الماء"],answer:0,solution:"السقوط."},
+          {q:"الأوكسين ينتج في:",options:["القمم النامية","الجذور فقط","الأوراق فقط","الأزهار فقط"],answer:0,solution:"القمم النامية."},
+          {q:"حمض الأبسيسيك يثبط:",options:["النمو","الإنبات فقط","النتح","البناء الضوئي"],answer:0,solution:"النمو."},
+          {q:"حركة النبات نحو الماء:",options:["انتحاء مائي","ضوئي","أرضي","لمسي"],answer:0,solution:"مائي."},
+          {q:"نبات المحب للظل:",options:["ينمو في الضوء القليل","في الضوء الشديد فقط","لا ينمو","في الماء"],answer:0,solution:"الضوء القليل."}
+        ]
+      },
+      { id:"b7", title:"الفصل السابع: تكاثر النباتات",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الجنسي واللاجنسي.</strong></li><li><strong>أجزاء الزهرة.</strong></li><li><strong>التلقيح والإخصاب المزدوج.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">المتك = ذكر | الميسم = أنثى</div><div class="example"><strong>مثال:</strong> النحل يساعد في التلقيح الخلطي.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>التكاثر اللاجنسي ينتج نباتات مطابقة للأم، أما الجنسي فيزيد التنوع. أجزاء الزهرة: الكأس والتويج والأسدية (ذكرية) والكرابل (أنثوية). التلقيح انتقال اللقاح من المتك إلى الميسم. الإخصاب المزدوج ينتج جنيناً وسويداء.</p>`,
+        practice:[
+          {q:"العضو الذكري في الزهرة:",options:["الكرابل","السداة","الميسم","التويج"],answer:1,solution:"السداة."},
+          {q:"انتقال حبوب اللقاح:",options:["الإخصاب","التلقيح","الإنبات","النمو"],answer:1,solution:"التلقيح."},
+          {q:"التكاثر اللاجنسي ينتج:",options:["نباتات متنوعة","نسخاً مطابقة للأم","بذوراً فقط","أبواغاً فقط"],answer:1,solution:"مطابقة للأم."},
+          {q:"الإخصاب المزدوج ينتج:",options:["جنيناً فقط","سويداء فقط","جنيناً وسويداء","بذرة بدون جنين"],answer:2,solution:"جنين وسويداء."},
+          {q:"العضو الأنثوي:",options:["الكرابل","السداة","المتك","الخيط"],answer:0,solution:"الكرابل."},
+          {q:"التلقيح الخلطي يزيد:",options:["التنوع الوراثي","التكرار","الأمراض","الجفاف"],answer:0,solution:"تنوع وراثي."},
+          {q:"الثمرة تنشأ من:",options:["المبيض","المتك","الميسم","الكأس"],answer:0,solution:"المبيض."},
+          {q:"البذرة تنشأ من:",options:["البويضة المخصبة","المتك","الميسم","الخيط"],answer:0,solution:"البويضة."},
+          {q:"الإنبات يحتاج:",options:["ماء وضوء وحرارة","ضوء فقط","ماء فقط","حرارة فقط"],answer:0,solution:"ماء وضوء وحرارة."},
+          {q:"الزهرة عضو:",options:["التكاثر","التنفس","الإخراج","الهضم"],answer:0,solution:"التكاثر."}
+        ]
+      },
+      { id:"b8", title:"الفصل الثامن: تنوع النباتات وتكيفاتها",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الأنسجة:</strong> إنشائية، أساسية، وعائية، واقية.</li><li><strong>الجذور والساق والأوراق.</strong></li><li><strong>تكيفات البيئة الجافة.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">النتح = فقدان بخار الماء</div><div class="example"><strong>مثال:</strong> الصبار أشواك.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الأنسجة الإنشائية تنقسم وتنمو، والوعائية تنقل، والواقية تحمي. الجذور تمتص الماء، والساق تدعم وتنقل، والأوراق موقع البناء الضوئي والنتح. نباتات الصحراء تكيفت بأشواك وطبقات شمعية وجذور عميقة.</p>`,
+        practice:[
+          {q:"النسيج المسؤول عن النمو:",options:["الإنشائي","الأساسي","الواقي","الوعائي"],answer:0,solution:"الإنشائي."},
+          {q:"فقدان الماء من الأوراق:",options:["البناء الضوئي","النتح","التنفس","الامتصاص"],answer:1,solution:"النتح."},
+          {q:"من تكيفات الصحراء:",options:["أوراق عريضة","أشواك","جذور سطحية","ثغور مفتوحة"],answer:1,solution:"أشواك."},
+          {q:"الجذور الوتدية:",options:["سطحية","عميقة قوية","هوائية","غير ممتصة"],answer:1,solution:"عميقة."},
+          {q:"الأوراق موقع:",options:["البناء الضوئي","امتصاص الماء","التثبيت","التكاثر"],answer:0,solution:"البناء الضوئي."},
+          {q:"الساق وظيفتها:",options:["الدعم والنقل","البناء الضوئي فقط","الامتصاص فقط","التكاثر فقط"],answer:0,solution:"الدعم والنقل."},
+          {q:"الجذور الليفية:",options:["سطحية منتشرة","عميقة","هوائية","قوية"],answer:0,solution:"سطحية."},
+          {q:"الثغور توجد في:",options:["الأوراق","الجذور","الساق فقط","الأزهار"],answer:0,solution:"الأوراق."},
+          {q:"الأنسجة الوعائية:",options:["الخشب واللحاء","البشرة","الإنشائي","الواقي"],answer:0,solution:"خشب ولحاء."},
+          {q:"الطبقة الشمعية:",options:["تقلل فقدان الماء","تزيد النتح","تمنع الضوء","تجذب الحشرات"],answer:0,solution:"تقلل الفقدان."}
+        ]
+      },
+      { id:"b9", title:"الفصل التاسع: الطاقة الخلوية",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>البناء الضوئي:</strong> بلاستيدات خضراء.</li><li><strong>التنفس الخلوي:</strong> ميتوكوندريا.</li><li><strong>الهوائي واللاهوائي.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">CO₂ + H₂O + ضوء ← جلوكوز + O₂</div><div class="example"><strong>مثال:</strong> التنفس الهوائي ينتج 36-38 ATP.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>البناء الضوئي يحول الطاقة الضوئية إلى كيميائية في البلاستيدات الخضراء. التنفس الخلوي يحلل الجلوكوز في الميتوكوندريا لإنتاج ATP. الهوائي يحتاج أكسجيناً وينتج 36-38 ATP، واللاهوائي (التخمر) ينتج 2 ATP فقط.</p>`,
+        practice:[
+          {q:"البناء الضوئي يحدث في:",options:["البلاستيدات","الميتوكوندريا","النواة","الرايبوسومات"],answer:0,solution:"البلاستيدات."},
+          {q:"التنفس الهوائي في:",options:["الميتوكوندريا","البلاستيدات","الفجوة","الجدار"],answer:0,solution:"الميتوكوندريا."},
+          {q:"البناء الضوئي ينتج:",options:["جلوكوز وأكسجين","ماء وCO₂","ATP","حمض لاكتيك"],answer:0,solution:"جلوكوز وأكسجين."},
+          {q:"اللاهوائي في العضلات ينتج:",options:["حمض لاكتيك","أكسجين","جلوكوز","كلوروفيل"],answer:0,solution:"حمض لاكتيك."},
+          {q:"ATP من الهوائي:",options:["36-38","2","4","10"],answer:0,solution:"36-38."},
+          {q:"ATP من اللاهوائي:",options:["2","36","38","20"],answer:0,solution:"2."},
+          {q:"الكلوروفيل في:",options:["البلاستيدات","الميتوكوندريا","النواة","الفجوة"],answer:0,solution:"البلاستيدات."},
+          {q:"التخمر يحدث في:",options:["غياب الأكسجين","وجود الأكسجين","الضوء","الماء"],answer:0,solution:"غياب الأكسجين."},
+          {q:"ناتج التنفس الخلوي:",options:["CO₂ والماء وATP","الجلوكوز","الأكسجين","الضوء"],answer:0,solution:"CO₂ وماء وATP."},
+          {q:"اللاهوائي في الخميرة:",options:["إيثانول وCO₂","حمض لاكتيك","أكسجين","جلوكوز"],answer:0,solution:"إيثانول وCO₂."}
+        ]
+      }
+    ],
+    bank:[
+      {q:"الجهاز الوعائي المائي يوجد في:",options:["الأسماك","شوكيات الجلد","الحشرات","الطيور"],answer:1},
+      {q:"تماثل شوكيات الجلد البالغة:",options:["جانبي","شعاعي","غير متماثل","ثنائي"],answer:1},
+      {q:"تتنفس الأسماك بواسطة:",options:["الرئات","الخياشيم","الجلد","القصبة"],answer:1},
+      {q:"المثانة الهوائية توجد في:",options:["الغضروفية","العظمية","اللافكية","البرمائيات"],answer:1},
+      {q:"جلد الزواحف:",options:["رطب","جاف مغطى بالحراشف","ريش","وبر"],answer:1},
+      {q:"الطيور ثابتة الحرارة:",options:["باردة","دافئة","متغيرة","لا تنظم"],answer:1},
+      {q:"من خصائص الثدييات:",options:["الريش","الشعر والغدد اللبنية","الحراشف","الخياشيم"],answer:1},
+      {q:"الحجاب الحاجز يساعد في:",options:["الهضم","التنفس","الدوران","الإخراج"],answer:1},
+      {q:"النسيج الذي ينقل الماء:",options:["اللحاء","الخشب","البشرة","الكامبيوم"],answer:1},
+      {q:"الصنوبر من:",options:["مغطاة البذور","معرّاة البذور","اللابذرية","الوعائية اللابذرية"],answer:1},
+      {q:"الهرمون المسؤول عن الانتحاء الضوئي:",options:["الأوكسين","الإيثيلين","الأبسيسيك","الجبريلين"],answer:0},
+      {q:"هرمون نضج الثمار:",options:["الأوكسين","الإيثيلين","الجبريلين","الأبسيسيك"],answer:1},
+      {q:"العضو الذكري في الزهرة:",options:["السداة","الكرابل","الميسم","التويج"],answer:0},
+      {q:"انتقال حبوب اللقاح:",options:["التلقيح","الإخصاب","الإنبات","النمو"],answer:0},
+      {q:"النسيج المسؤول عن النمو:",options:["الإنشائي","الواقي","الوعائي","الأساسي"],answer:0},
+      {q:"فقدان الماء من الأوراق:",options:["النتح","البناء الضوئي","التنفس","الامتصاص"],answer:0},
+      {q:"البناء الضوئي يحدث في:",options:["البلاستيدات","الميتوكوندريا","النواة","الرايبوسومات"],answer:0},
+      {q:"التنفس الهوائي في:",options:["الميتوكوندريا","البلاستيدات","الفجوة","الجدار"],answer:0},
+      {q:"ATP من الهوائي:",options:["36-38","2","4","10"],answer:0},
+      {q:"اللاهوائي في العضلات ينتج:",options:["حمض لاكتيك","أكسجين","جلوكوز","كلوروفيل"],answer:0}
+    ]
+  },
+
+  physics: {
+    name:"الفيزياء 2", icon:"⚛️", tileClass:"tile-physics",
+    lessons:[
+      { id:"p1", title:"الفصل الأول: الجاذبية",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>قوانين كبلر الثلاثة.</strong></li><li><strong>قانون الجذب الكوني.</strong></li><li><strong>مجال الجاذبية.</strong></li><li><strong>تجربة كافندش.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">F = G m₁m₂ / r²</div><div class="example"><strong>مثال:</strong> T² ∝ r³.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>قوانين كبلر تصف حركة الكواكب: القانون الأول مدارات إهليلجية، والثاني مساحات متساوية في أزمنة متساوية، والثالث T²∝r³. قانون الجذب الكوني: كل جسمين يتجاذبان بقوة تتناسب طردياً مع الكتلتين وعكسياً مع مربع المسافة. G=6.67×10⁻¹¹ N·m²/kg² وقاسها كافندش.</p>`,
+        practice:[
+          {q:"القانون الأول لكبلر:",options:["مدارات إهليلجية","مساحات متساوية","T²∝r³","الجذب الكوني"],answer:0,solution:"إهليلجية."},
+          {q:"إذا تضاعفت المسافة فإن قوة الجذب:",options:["تتضاعف","تقل للربع","تقل للنصف","لا تتغير"],answer:1,solution:"1/r²."},
+          {q:"العالم الذي قاس G:",options:["نيوتن","كبلر","كافندش","براهي"],answer:2,solution:"كافندش."},
+          {q:"وحدة G:",options:["N·m/kg","N·m²/kg²","N/kg","m/s²"],answer:1,solution:"N·m²/kg²."},
+          {q:"مجال الجاذبية عند سطح الأرض:",options:["9.8 m/s²","6.67×10⁻¹¹","3×10⁸","0"],answer:0,solution:"9.8."},
+          {q:"القانون الثالث لكبلر:",options:["T²∝r³","T∝r","T²∝r²","T∝r³"],answer:0,solution:"T²∝r³."},
+          {q:"السرعة المدارية تعتمد على:",options:["الكتلة","اللون","البُعد عن المركز","الشكل"],answer:2,solution:"r."},
+          {q:"قوة الجذب تتناسب طردياً مع:",options:["المسافة","حاصل ضرب الكتلتين","الزمن","السرعة"],answer:1,solution:"الكتلتان."},
+          {q:"العالم الذي اقترح دوران الكواكب حول الشمس:",options:["كوبرنيكس","نيوتن","كافندش","كبلر"],answer:0,solution:"كوبرنيكس."},
+          {q:"من جمع بيانات الكواكب:",options:["كبلر","براهي","نيوتن","كافندش"],answer:1,solution:"براهي."}
+        ]
+      },
+      { id:"p2", title:"الفصل الثاني: الحركة الدورانية",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الإزاحة الزاوية θ.</strong></li><li><strong>السرعة الزاوية ω.</strong></li><li><strong>التسارع الزاوي α.</strong></li><li><strong>العزم τ.</strong></li><li><strong>عزم القصور الذاتي I.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">τ = r F sinθ | L = Iω</div><div class="example"><strong>مثال:</strong> كلما ابتعدت الكتلة عن المحور زاد I.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الحركة الدورانية حول محور ثابت. الإزاحة الزاوية بالراديان، والسرعة الزاوية ω=Δθ/Δt، والتسارع الزاوي α=Δω/Δt. العزم τ=rFsinθ. عزم القصور الذاتي I=Σmr²، والزخم الزاوي L=Iω ويُحفظ في النظام المعزول.</p>`,
+        practice:[
+          {q:"وحدة الإزاحة الزاوية:",options:["الدرجة","الراديان","المتر","الثانية"],answer:1,solution:"راديان."},
+          {q:"السرعة الزاوية:",options:["Δθ/Δt","Δω/Δt","F·d","m·v"],answer:0,solution:"Δθ/Δt."},
+          {q:"التسارع الزاوي:",options:["Δθ/Δt","Δω/Δt","F/m","v/t"],answer:1,solution:"Δω/Δt."},
+          {q:"العزم:",options:["rFsinθ","Fdcosθ","mv²","Iω²"],answer:0,solution:"rFsinθ."},
+          {q:"عزم القصور الذاتي يعتمد على:",options:["الكتلة فقط","توزيع الكتلة حول المحور","السرعة فقط","الزمن"],answer:1,solution:"التوزيع."},
+          {q:"الزخم الزاوي:",options:["Iω","mv","Ft","mgh"],answer:0,solution:"Iω."},
+          {q:"جسم يدور بسرعة زاوية ثابتة، تسارعه الزاوي:",options:["موجب","سالب","صفر","g"],answer:2,solution:"صفر."},
+          {q:"الراديان يساوي:",options:["30°","57.3°","90°","180°"],answer:1,solution:"57.3°."},
+          {q:"الدورة الكاملة:",options:["π rad","2π rad","π/2 rad","4π rad"],answer:1,solution:"2π."},
+          {q:"قانون نيوتن الثاني الدوراني:",options:["τ=Iα","F=ma","W=Fd","p=mv"],answer:0,solution:"τ=Iα."}
+        ]
+      },
+      { id:"p3", title:"الفصل الثالث: الزخم وحفظه",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الزخم p=mv.</strong></li><li><strong>الدفع J=FΔt.</strong></li><li><strong>حفظ الزخم.</strong></li><li><strong>التصادمات.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">Σp قبل = Σp بعد</div><div class="example"><strong>مثال:</strong> التصادم المرن يحفظ الزخم والطاقة.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الزخم الخطي p=mv كمية متجهة. الدفع J=FΔt=Δp. قانون حفظ الزخم: في نظام معزول يبقى الزخم الكلي ثابتاً. التصادم المرن يحفظ الزخم والطاقة الحركية، وغير المرن يحفظ الزخم فقط، وعديم المرونة يلتصق فيه الجسمان.</p>`,
+        practice:[
+          {q:"الزخم الخطي:",options:["mv","Fd","½mv²","mgh"],answer:0,solution:"mv."},
+          {q:"وحدة الزخم:",options:["kg·m/s","N·m","J","W"],answer:0,solution:"kg·m/s."},
+          {q:"الدفع:",options:["FΔt","mv","Fd","½mv²"],answer:0,solution:"FΔt."},
+          {q:"حفظ الزخم ينطبق:",options:["بوجود قوى خارجية","بلا قوى خارجية محصلة","بزيادة الاحتكاك","بتغير الكتلة"],answer:1,solution:"نظام معزول."},
+          {q:"في التصادم المرن:",options:["الزخم والطاقة محفوظان","الزخم فقط","الطاقة فقط","لا شيء"],answer:0,solution:"كلاهما."},
+          {q:"في التصادم غير المرن:",options:["الزخم فقط","الزخم والطاقة","الطاقة فقط","لا شيء"],answer:0,solution:"الزخم فقط."},
+          {q:"في عديم المرونة:",options:["يلتصق الجسمان","يتبادلان السرعتين","يتوقفان","لا يتصادمان"],answer:0,solution:"يلتصقان."},
+          {q:"إذا تضاعفت السرعة فإن الزخم:",options:["يتضاعف","يقل للنصف","لا يتغير","أربع مرات"],answer:0,solution:"p∝v."},
+          {q:"إذا كان p=10 وm=2 فإن v:",options:["5","20","8","12"],answer:0,solution:"v=p/m=5."},
+          {q:"التغير في الزخم:",options:["FΔt","mg","Fd","½mv²"],answer:0,solution:"الدفع."}
+        ]
+      },
+      { id:"p4", title:"الفصل الرابع: الشغل والطاقة والآلات البسيطة",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الشغل W=Fdcosθ.</strong></li><li><strong>القدرة P=W/t.</strong></li><li><strong>الآلات البسيطة.</strong></li><li><strong>الفائدة الميكانيكية.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">W = Fd cosθ | P = W/t</div><div class="example"><strong>مثال:</strong> الرافعة تقلل القوة.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الشغل يحدث عند تأثير قوة وإزاحة في اتجاهها: W=Fdcosθ. القدرة معدل بذل الشغل P=W/t. الآلات البسيطة (رافعة، بكرة، مستوى مائل، إسفين، ملفاف) تسهل العمل. الفائدة الميكانيكية MA=F_out/F_in.</p>`,
+        practice:[
+          {q:"الشغل:",options:["Fdcosθ","mv","mgh","Ft"],answer:0,solution:"Fdcosθ."},
+          {q:"وحدة الشغل:",options:["الجول","الواط","النيوتن","الباسكال"],answer:0,solution:"الجول."},
+          {q:"القدرة:",options:["W/t","Fd","mv","½mv²"],answer:0,solution:"W/t."},
+          {q:"وحدة القدرة:",options:["الواط","الجول","النيوتن","الباسكال"],answer:0,solution:"الواط."},
+          {q:"آلة بسيطة:",options:["الرافعة","السيارة","الحاسوب","المصباح"],answer:0,solution:"الرافعة."},
+          {q:"الفائدة الميكانيكية:",options:["F_out/F_in","F_in/F_out","W×t","F×d"],answer:0,solution:"F_out/F_in."},
+          {q:"قوة 10N وإزاحة 5m:",options:["50 J","15 J","5 J","2 J"],answer:0,solution:"50J."},
+          {q:"شغل 100J في 10s:",options:["10 W","100 W","1000 W","0.1 W"],answer:0,solution:"10W."},
+          {q:"الزاوية 90° تعني الشغل:",options:["أقصى","صفر","سالب","Fd"],answer:1,solution:"صفر."},
+          {q:"الواط يساوي:",options:["J/s","N/m","kg·m/s","Pa·m³"],answer:0,solution:"J/s."}
+        ]
+      },
+      { id:"p5", title:"الفصل الخامس: الطاقة وحفظها",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>KE=½mv².</strong></li><li><strong>PE=mgh.</strong></li><li><strong>حفظ الطاقة.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">KE₁+PE₁ = KE₂+PE₂</div><div class="example"><strong>مثال:</strong> كرة تسقط تتحول طاقة وضعها إلى حركية.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الطاقة الحركية KE=½mv²، وطاقة الوضع PE=mgh. في غياب الاحتكاك يبقى مجموع KE+PE ثابتاً. عند سقوط جسم تتحول طاقة وضعه تدريجياً إلى طاقة حركية.</p>`,
+        practice:[
+          {q:"الطاقة الحركية:",options:["½mv²","mgh","Fd","Ft"],answer:0,solution:"½mv²."},
+          {q:"طاقة الوضع:",options:["mgh","½mv²","Fd","Ft"],answer:0,solution:"mgh."},
+          {q:"m=2kg وv=4m/s:",options:["16 J","8 J","4 J","32 J"],answer:0,solution:"16J."},
+          {q:"m=5kg وh=10m (g=10):",options:["500 J","50 J","100 J","5 J"],answer:0,solution:"500J."},
+          {q:"سقوط جسم يحول:",options:["طاقة وضع لحركية","حركية لوضع","نووية","كيميائية"],answer:0,solution:"وضع ← حركية."},
+          {q:"حفظ الطاقة:",options:["الطاقة لا تفنى","تفنى","تستحدث","تتحول للعدم"],answer:0,solution:"لا تفنى ولا تستحدث."},
+          {q:"بدون احتكاك KE+PE:",options:["ثابت","يزيد","يقل","صفر"],answer:0,solution:"ثابت."},
+          {q:"الطاقة الميكانيكية:",options:["KE+PE","KE−PE","KE×PE","PE"],answer:0,solution:"KE+PE."},
+          {q:"تضاعف السرعة يعني KE:",options:["تتضاعف","تقل للنصف","أربع مرات","لا تتغير"],answer:2,solution:"4 مرات."},
+          {q:"تضاعف الارتفاع يعني PE:",options:["تتضاعف","تقل للنصف","لا تتغير","صفر"],answer:0,solution:"تتضاعف."}
+        ]
+      },
+      { id:"p6", title:"الفصل السادس: الطاقة الحرارية",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>درجة الحرارة.</strong></li><li><strong>Q=mcΔT.</strong></li><li><strong>Q=mL.</strong></li><li><strong>قوانين الديناميكا الحرارية.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">ΔU = Q − W</div><div class="example"><strong>مثال:</strong> انصهار الجليد يحتاج طاقة كامنة.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>درجة الحرارة مقياس لمتوسط الطاقة الحركية للجزيئات. الحرارة Q تنتقل من الساخن للبارد. Q=mcΔT لتغير درجة الحرارة، وQ=mL لتغير الحالة. القانون الأول: ΔU=Q−W، والثاني: الحرارة تنتقل تلقائياً من الساخن إلى البارد.</p>`,
+        practice:[
+          {q:"درجة الحرارة مقياس لـ:",options:["متوسط الطاقة الحركية","مجموع الكتلة","الحجم","الطول"],answer:0,solution:"متوسط الطاقة الحركية."},
+          {q:"الحرارة تنتقل من:",options:["الساخن للبارد","البارد للساخن","البخار للسائل","لا تنتقل"],answer:0,solution:"الساخن للبارد."},
+          {q:"Q=mcΔT:",options:["الحرارة","الشغل","الدفع","العزم"],answer:0,solution:"الحرارة."},
+          {q:"Q=mL:",options:["الطاقة الكامنة لتغير الحالة","الشغل","الدفع","العزم"],answer:0,solution:"كامنة."},
+          {q:"القانون الأول:",options:["ΔU=Q−W","F=ma","W=Fd","p=mv"],answer:0,solution:"ΔU=Q−W."},
+          {q:"القانون الثاني يحدد:",options:["اتجاه انتقال الحرارة","قيمة الجول","مقدار الشغل","الكتلة"],answer:0,solution:"الاتجاه."},
+          {q:"انصهار الجليد يحتاج:",options:["طاقة كامنة","دفعاً","شغلاً نووياً","قوة"],answer:0,solution:"كامنة."},
+          {q:"التجمد:",options:["سائل إلى صلب","صلب إلى سائل","سائل إلى غاز","غاز إلى صلب"],answer:0,solution:"سائل ← صلب."},
+          {q:"التبخر:",options:["سائل إلى غاز","غاز إلى سائل","صلب إلى سائل","سائل إلى صلب"],answer:0,solution:"سائل ← غاز."},
+          {q:"التكاثف:",options:["غاز إلى سائل","سائل إلى غاز","صلب إلى سائل","سائل إلى صلب"],answer:0,solution:"غاز ← سائل."}
+        ]
+      }
+    ],
+    bank:[
+      {q:"القانون الأول لكبلر:",options:["إهليلجية","مساحات متساوية","T²∝r³","الجذب"],answer:0},
+      {q:"إذا تضاعفت المسافة فإن قوة الجذب:",options:["تتضاعف","تقل للربع","تقل للنصف","لا تتغير"],answer:1},
+      {q:"وحدة G:",options:["N·m/kg","N·m²/kg²","N/kg","m/s²"],answer:1},
+      {q:"وحدة الإزاحة الزاوية:",options:["الدرجة","الراديان","المتر","الثانية"],answer:1},
+      {q:"السرعة الزاوية:",options:["Δθ/Δt","Δω/Δt","F·d","m·v"],answer:0},
+      {q:"العزم:",options:["rFsinθ","Fdcosθ","mv²","Iω²"],answer:0},
+      {q:"الزخم الخطي:",options:["mv","Fd","½mv²","mgh"],answer:0},
+      {q:"الدفع:",options:["FΔt","mv","Fd","½mv²"],answer:0},
+      {q:"في التصادم المرن:",options:["الزخم والطاقة محفوظان","الزخم فقط","الطاقة فقط","لا شيء"],answer:0},
+      {q:"الشغل:",options:["Fdcosθ","mv","mgh","Ft"],answer:0},
+      {q:"القدرة:",options:["W/t","Fd","mv","½mv²"],answer:0},
+      {q:"الفائدة الميكانيكية:",options:["F_out/F_in","F_in/F_out","W×t","F×d"],answer:0},
+      {q:"الطاقة الحركية:",options:["½mv²","mgh","Fd","Ft"],answer:0},
+      {q:"طاقة الوضع:",options:["mgh","½mv²","Fd","Ft"],answer:0},
+      {q:"بدون احتكاك KE+PE:",options:["ثابت","يزيد","يقل","صفر"],answer:0},
+      {q:"درجة الحرارة مقياس لـ:",options:["متوسط الطاقة الحركية","مجموع الكتلة","الحجم","الطول"],answer:0},
+      {q:"Q=mcΔT:",options:["الحرارة","الشغل","الدفع","العزم"],answer:0},
+      {q:"القانون الأول:",options:["ΔU=Q−W","F=ma","W=Fd","p=mv"],answer:0},
+      {q:"انصهار الجليد يحتاج:",options:["طاقة كامنة","دفعاً","شغلاً نووياً","قوة"],answer:0},
+      {q:"التجمد:",options:["سائل إلى صلب","صلب إلى سائل","سائل إلى غاز","غاز إلى صلب"],answer:0},
+      {q:"التبخر:",options:["سائل إلى غاز","غاز إلى سائل","صلب إلى سائل","سائل إلى صلب"],answer:0},
+      {q:"التكاثف:",options:["غاز إلى سائل","سائل إلى غاز","صلب إلى سائل","سائل إلى صلب"],answer:0}
+    ]
+  },
+
+  chemistry: {
+    name:"الكيمياء 1-2", icon:"🧪", tileClass:"tile-chemistry",
+    lessons:[
+      { id:"c1", title:"الفصل الأول: الإلكترونات في الذرات",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الضوء:</strong> طبيعة مزدوجة.</li><li><strong>E=hν.</strong></li><li><strong>أوفباو، باولي، هوند.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">E = hν</div><div class="example"><strong>مثال:</strong> الانتقال لمستوى أدنى يطلق فوتوناً.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الضوء إشعاع كهرومغناطيسي له طبيعة مزدوجة موجية وجسيمية. c=λν، وطاقة الكم E=hν. نموذج بور: الإلكترونات في مستويات طاقة محددة. التوزيع الإلكتروني يخضع لثلاث قواعد: أوفباو (من الأقل طاقة)، باولي (إلكترونان متعاكسا الغزل)، هوند (المدارات المتساوية منفردة أولاً).</p>`,
+        practice:[
+          {q:"الضوء له طبيعة:",options:["موجية فقط","جسيمية فقط","مزدوجة","لا طبيعة"],answer:2,solution:"مزدوجة."},
+          {q:"معادلة بلانك:",options:["E=hν","E=mc²","E=½mv²","E=mgh"],answer:0,solution:"E=hν."},
+          {q:"ثابت بلانك:",options:["6.626×10⁻³⁴ J·s","3×10⁸ m/s","9.8","6.022×10²³"],answer:0,solution:"6.626×10⁻³⁴."},
+          {q:"سرعة الضوء:",options:["3×10⁸ m/s","3×10⁶","1.5×10⁸","9×10⁹"],answer:0,solution:"3×10⁸."},
+          {q:"الكم:",options:["أقل كمية طاقة","أكبر كمية","كتلة","شحنة"],answer:0,solution:"أقل كمية طاقة."},
+          {q:"مبدأ باولي:",options:["لا يتسع المدار لأكثر من إلكترونين","تشغل المدارات منفردة","لا تتحرك","الطاقة متصلة"],answer:0,solution:"إلكترونان كحد أقصى."},
+          {q:"قاعدة هوند:",options:["تشغل المدارات المتساوية منفردة أولاً","تتجمع","لا تتوزع","تكتسب طاقة"],answer:0,solution:"منفردة أولاً."},
+          {q:"مبدأ أوفباو:",options:["من الأقل طاقة للأعلى","من الأعلى للأقل","عشوائياً","لا تتوزع"],answer:0,solution:"الأقل أولاً."},
+          {q:"عند انتقال إلكترون لمستوى أعلى:",options:["يمتص طاقة","يطلق طاقة","لا يتأثر","يفقد كتلته"],answer:0,solution:"يمتص."},
+          {q:"عند انتقال إلكترون لمستوى أدنى:",options:["يطلق طاقة","يمتص طاقة","لا يتأثر","يزيد كتلته"],answer:0,solution:"يطلق."}
+        ]
+      },
+      { id:"c2", title:"الفصل الثاني: الجدول الدوري وتدرج خواص العناصر",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>مندليف ثم موزلي.</strong></li><li><strong>الدورة والمجموعة.</strong></li><li><strong>نصف القطر، طاقة التأين، الكهروسالبية.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>نصف القطر يقل عبر الدورة ويزيد بالنزول.</p><div class="example"><strong>مثال:</strong> الفلور أعلى كهروسالبية.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>رتب مندليف العناصر بالكتلة الذرية، ثم موزلي بالعدد الذري. الجدول 7 دورات و18 مجموعة. نصف القطر الذري يقل عبر الدورة ويزيد عبر المجموعة. طاقة التأين والكهروسالبية تزيدان عبر الدورة وتقلان عبر المجموعة. الفلزات يساراً واللافلزات يميناً.</p>`,
+        practice:[
+          {q:"مندليف رتب حسب:",options:["الكتلة الذرية","العدد الذري","الكهروسالبية","الحجم"],answer:0,solution:"الكتلة."},
+          {q:"موزلي رتب حسب:",options:["الكتلة الذرية","العدد الذري","الكهروسالبية","اللون"],answer:1,solution:"العدد الذري."},
+          {q:"الدورة:",options:["عمود رأسي","صف أفقي","قطر","خلية"],answer:1,solution:"صف أفقي."},
+          {q:"المجموعة:",options:["عمود رأسي","صف أفقي","قطر","خلية"],answer:0,solution:"عمود رأسي."},
+          {q:"عدد الدورات:",options:["5","6","7","8"],answer:2,solution:"7."},
+          {q:"عدد المجموعات:",options:["16","17","18","19"],answer:2,solution:"18."},
+          {q:"نصف القطر عبر الدورة:",options:["يزيد","يقل","لا يتغير","صفر"],answer:1,solution:"يقل."},
+          {q:"نصف القطر عبر المجموعة:",options:["يزيد","يقل","لا يتغير","صفر"],answer:0,solution:"يزيد."},
+          {q:"طاقة التأين عبر الدورة:",options:["تزيد","تقل","لا تتغير","صفر"],answer:0,solution:"تزيد."},
+          {q:"أكثر العناصر كهروسالبية:",options:["الفلور","الكلور","الأكسجين","النيتروجين"],answer:0,solution:"الفلور."}
+        ]
+      },
+      { id:"c3", title:"الفصل الثالث: المركبات الأيونية والفلزات",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الأيون.</strong></li><li><strong>الرابطة الأيونية.</strong></li><li><strong>الرابطة الفلزية.</strong></li><li><strong>خواص الفلزات.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>NaCl مركب أيوني.</p><div class="example"><strong>مثال:</strong> Na⁺ و Cl⁻.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الأيون ذرة فقدت أو اكتسبت إلكترونات. الكاتيون موجب والأنيون سالب. الرابطة الأيونية تجاذب بينهما، وتكوّن شبكة بلورية صلبة موصلة في الحالة المنصهرة. الرابطة الفلزية نموذج بحر الإلكترونات الحرة، وتفسر التوصيل واللمعان وقابلية الطرق والسحب.</p>`,
+        practice:[
+          {q:"الأيون:",options:["ذرة فقدت أو اكتسبت إلكترونات","فقدت بروتونات","اكتسبت نيوترونات","لم تتغير"],answer:0,solution:"فقد/كسب إلكترونات."},
+          {q:"الكاتيون:",options:["أيون موجب","أيون سالب","ذرة متعادلة","جزيء"],answer:0,solution:"موجب."},
+          {q:"الأنيون:",options:["أيون موجب","أيون سالب","ذرة متعادلة","جزيء"],answer:1,solution:"سالب."},
+          {q:"الرابطة الأيونية:",options:["تجاذب بين كاتيون وأنيون","مشاركة إلكترونات","رابطة فلزية","هيدروجينية"],answer:0,solution:"تجاذب."},
+          {q:"NaCl مركب:",options:["أيوني","تساهمي","فلزي","هيدروجيني"],answer:0,solution:"أيوني."},
+          {q:"أيون الصوديوم:",options:["Na⁺","Na⁻","Na²⁺","Na²⁻"],answer:0,solution:"Na⁺."},
+          {q:"أيون الكلوريد:",options:["Cl⁺","Cl⁻","Cl²⁺","Cl²⁻"],answer:1,solution:"Cl⁻."},
+          {q:"الرابطة الفلزية:",options:["بحر من الإلكترونات الحرة","مشاركة إلكترونات","نقل إلكترونات","تجاذب أيوني"],answer:0,solution:"بحر إلكترونات."},
+          {q:"أي مما يلي ليس من خواص الفلزات؟",options:["اللمعان","الطرق","السحب","الهشاشة"],answer:3,solution:"الهشاشة."},
+          {q:"صيغة كلوريد الكالسيوم:",options:["CaCl₂","CaCl","Ca₂Cl","CaCl₃"],answer:0,solution:"CaCl₂."}
+        ]
+      },
+      { id:"c4", title:"الفصل الرابع: الروابط التساهمية",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الرابطة التساهمية.</strong></li><li><strong>القطبية.</strong></li><li><strong>VSEPR.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>H₂O قطبي، CH₄ غير قطبي.</p><div class="example"><strong>مثال:</strong> شكل H₂O منحني.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الرابطة التساهمية تنشأ عن مشاركة إلكترونات بين لافلزين. تكون أحادية أو ثنائية أو ثلاثية. القطبية تعتمد على فرق الكهروسالبية وشكل الجزيء. نظرية VSEPR تحدد الشكل بناءً على تنافر أزواج الإلكترونات: الماء منحني، الميثان رباعي الأوجه، CO₂ خطي.</p>`,
+        practice:[
+          {q:"الرابطة التساهمية:",options:["مشاركة إلكترونات","نقل إلكترونات","توصيل كهربائي","انفصال"],answer:0,solution:"مشاركة."},
+          {q:"الرابطة الأحادية:",options:["مشاركة زوج واحد","زوجين","ثلاثة أزواج","لا مشاركة"],answer:0,solution:"زوج واحد."},
+          {q:"الرابطة الثنائية:",options:["زوج واحد","زوجين","ثلاثة أزواج","لا مشاركة"],answer:1,solution:"زوجان."},
+          {q:"الرابطة الثلاثية:",options:["زوج واحد","زوجين","ثلاثة أزواج","لا مشاركة"],answer:2,solution:"ثلاثة أزواج."},
+          {q:"H₂O:",options:["قطبي","غير قطبي","أيوني","فلزي"],answer:0,solution:"قطبي."},
+          {q:"CH₄:",options:["قطبي","غير قطبي","أيوني","فلزي"],answer:1,solution:"غير قطبي."},
+          {q:"نظرية شكل الجزيء:",options:["VSEPR","أوفباو","هوند","باولي"],answer:0,solution:"VSEPR."},
+          {q:"شكل H₂O:",options:["منحني","خطي","رباعي","مثلث"],answer:0,solution:"منحني."},
+          {q:"شكل CH₄:",options:["رباعي الأوجه","منحني","خطي","مثلث"],answer:0,solution:"رباعي الأوجه."},
+          {q:"شكل CO₂:",options:["خطي","منحني","رباعي","مثلث"],answer:0,solution:"خطي."}
+        ]
+      },
+      { id:"c5", title:"الفصل الخامس: الحسابات الكيميائية",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الصيغة الأولية والجزيئية.</strong></li><li><strong>المول.</strong></li><li><strong>المادة المحددة.</strong></li><li><strong>نسبة المردود.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">n = m / M</div><div class="example"><strong>مثال:</strong> 36g ماء = 2 mol.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الصيغة الأولية أبسط نسبة صحيحة، والجزيئية العدد الفعلي. المول 6.022×10²³ جسيماً. عدد المولات n=m/M. المادة المحددة تُستهلك أولاً وتحدد الناتج. نسبة المردود = (الفعلي/النظري)×100.</p>`,
+        practice:[
+          {q:"الصيغة الأولية:",options:["أبسط نسبة صحيحة","العدد الفعلي","الكتلة المولية","عدد المولات"],answer:0,solution:"أبسط نسبة."},
+          {q:"الصيغة الجزيئية:",options:["العدد الفعلي","أبسط نسبة","الكتلة","الحجم"],answer:0,solution:"العدد الفعلي."},
+          {q:"المول:",options:["6.022×10²³","6.022×10²²","3×10⁸","1"],answer:0,solution:"6.022×10²³."},
+          {q:"عدد المولات:",options:["الكتلة/الكتلة المولية","الكتلة×الكتلة المولية","الحجم/الكتلة","الكتلة/الحجم"],answer:0,solution:"m/M."},
+          {q:"36g ماء (M=18):",options:["1","2","3","4"],answer:1,solution:"2 mol."},
+          {q:"المادة المحددة:",options:["تُستهلك أولاً","تزيد","لا تتفاعل","تنتج"],answer:0,solution:"تُستهلك أولاً."},
+          {q:"نسبة المردود:",options:["(الفعلي/النظري)×100","(النظري/الفعلي)×100","الفعلي×النظري","الفرق"],answer:0,solution:"فعلي/نظري."},
+          {q:"فعلي 40g ونظري 50g:",options:["60%","70%","80%","90%"],answer:2,solution:"80%."},
+          {q:"الكتلة المولية للماء:",options:["18","16","20","32"],answer:0,solution:"18 g/mol."},
+          {q:"1 mol غاز عند STP:",options:["22.4 L","11.2 L","44.8 L","1 L"],answer:0,solution:"22.4 L."}
+        ]
+      },
+      { id:"c6", title:"الفصل السادس: حالات المادة",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>الغازات والسوائل والصلبة.</strong></li><li><strong>قوى التجاذب.</strong></li><li><strong>تغيرات الحالة.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><p>الرابطة الهيدروجينية بين H و F/O/N.</p><div class="example"><strong>مثال:</strong> التسامي صلب ← غاز.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>الغازات متغيرة الشكل والحجم، والسوائل حجم ثابت وشكل متغير، والصلبة ثابتة الشكل والحجم. قوى التجاذب: لندن (غير قطبية)، ثنائية القطب (قطبية)، هيدروجينية (H مع F/O/N). تغيرات الحالة: انصهار، تجمد، تبخر، تكاثف، تسامي، ترسيب.</p>`,
+        practice:[
+          {q:"الغازات:",options:["شكل وحجم متغيران","ثابتان","شكل ثابت","حجم ثابت"],answer:0,solution:"متغيران."},
+          {q:"السوائل:",options:["حجم ثابت وشكل متغير","ثابتان","متغيران","شكل ثابت"],answer:0,solution:"حجم ثابت."},
+          {q:"الصلبة:",options:["شكل وحجم ثابتان","متغيران","حجم ثابت","شكل ثابت"],answer:0,solution:"ثابتان."},
+          {q:"الهيدروجينية بين H و:",options:["F/O/N","Na/Cl","C/C","H/H"],answer:0,solution:"F/O/N."},
+          {q:"قوى لندن:",options:["غير القطبية","القطبية فقط","الأيونات","التساهمية"],answer:0,solution:"غير قطبية."},
+          {q:"الانصهار:",options:["صلب لسائل","سائل لصلب","سائل لغاز","غاز لسائل"],answer:0,solution:"صلب ← سائل."},
+          {q:"التجمد:",options:["سائل لصلب","صلب لسائل","سائل لغاز","غاز لسائل"],answer:0,solution:"سائل ← صلب."},
+          {q:"التبخر:",options:["سائل لغاز","غاز لسائل","صلب لسائل","سائل لصلب"],answer:0,solution:"سائل ← غاز."},
+          {q:"التسامي:",options:["صلب لغاز","غاز لصلب","سائل لغاز","غاز لسائل"],answer:0,solution:"صلب ← غاز."},
+          {q:"التكاثف:",options:["غاز لسائل","سائل لغاز","صلب لسائل","سائل لصلب"],answer:0,solution:"غاز ← سائل."}
+        ]
+      },
+      { id:"c7", title:"الفصل السابع: الغازات",
+        important:`<h4>🔑 أهم المفاهيم</h4><ul><li><strong>بويل، شارل، جي لوساك.</strong></li><li><strong>PV=nRT.</strong></li><li><strong>STP.</strong></li></ul>`,
+        summary:`<h4>📋 ملخص</h4><div class="formula">PV = nRT</div><div class="example"><strong>مثال:</strong> 22.4 L/mol عند STP.</div>`,
+        detailed:`<h3>📖 الشرح المفصل</h3><p>قانون بويل: P₁V₁=P₂V₂ عند ثبات T. شارل: V₁/T₁=V₂/T₂ عند ثبات P. جي لوساك: P₁/T₁=P₂/T₂ عند ثبات V. قانون الغاز المثالي PV=nRT حيث R=0.0821 L·atm/mol·K. الحجم المولي 22.4 L عند STP (0°C و1 atm).</p>`,
+        practice:[
+          {q:"قانون بويل:",options:["P₁V₁=P₂V₂","V₁/T₁=V₂/T₂","P₁/T₁=P₂/T₂","PV=nRT"],answer:0,solution:"P₁V₁=P₂V₂."},
+          {q:"قانون شارل:",options:["V₁/T₁=V₂/T₂","P₁V₁=P₂V₂","P₁/T₁=P₂/T₂","PV=nRT"],answer:0,solution:"V₁/T₁=V₂/T₂."},
+          {q:"قانون جي لوساك:",options:["P₁/T₁=P₂/T₂","P₁V₁=P₂V₂","V₁/T₁=V₂/T₂","PV=nRT"],answer:0,solution:"P₁/T₁=P₂/T₂."},
+          {q:"قانون الغاز المثالي:",options:["PV=nRT","P₁V₁=P₂V₂","V/T=const","P/T=const"],answer:0,solution:"PV=nRT."},
+          {q:"قيمة R:",options:["0.0821 L·atm/mol·K","9.8","6.022×10²³","3×10⁸"],answer:0,solution:"0.0821."},
+          {q:"الحجم المولي عند STP:",options:["22.4 L/mol","11.2 L/mol","44.8 L/mol","1 L/mol"],answer:0,solution:"22.4."},
+          {q:"درجة الحرارة في PV=nRT:",options:["بالكلفن","بالسيليزية","بالفهرنهايت","بأي وحدة"],answer:0,solution:"كلفن."},
+          {q:"عند ثبات T وتضاعف V:",options:["P يقل للنصف","P يتضاعف","لا يتغير","صفر"],answer:0,solution:"عكسية."},
+          {q:"STP:",options:["0°C و1 atm","25°C و1 atm","0°C و2 atm","100°C و1 atm"],answer:0,solution:"0°C و1 atm."},
+          {q:"الغاز المثالي:",options:["لا قوى تجاذب","جزيئاته كبيرة","يتفاعل","له حجم ثابت"],answer:0,solution:"لا قوى تجاذب."}
+        ]
+      }
+    ],
+    bank:[
+      {q:"معادلة بلانك:",options:["E=hν","E=mc²","E=½mv²","E=mgh"],answer:0},
+      {q:"مبدأ باولي:",options:["لا يتسع المدار لأكثر من إلكترونين","تشغل المدارات منفردة","لا تتحرك","الطاقة متصلة"],answer:0},
+      {q:"موزلي رتب حسب:",options:["الكتلة الذرية","العدد الذري","الكهروسالبية","اللون"],answer:1},
+      {q:"نصف القطر عبر الدورة:",options:["يزيد","يقل","لا يتغير","صفر"],answer:1},
+      {q:"الرابطة الأيونية:",options:["تجاذب بين كاتيون وأنيون","مشاركة إلكترونات","رابطة فلزية","هيدروجينية"],answer:0},
+      {q:"الرابطة الفلزية:",options:["بحر من الإلكترونات الحرة","مشاركة إلكترونات","نقل إلكترونات","تجاذب أيوني"],answer:0},
+      {q:"الرابطة التساهمية:",options:["مشاركة إلكترونات","نقل إلكترونات","توصيل كهربائي","انفصال"],answer:0},
+      {q:"H₂O:",options:["قطبي","غير قطبي","أيوني","فلزي"],answer:0},
+      {q:"عدد المولات:",options:["الكتلة/الكتلة المولية","الكتلة×الكتلة المولية","الحجم/الكتلة","الكتلة/الحجم"],answer:0},
+      {q:"1 mol غاز عند STP:",options:["22.4 L","11.2 L","44.8 L","1 L"],answer:0},
+      {q:"الانصهار:",options:["صلب لسائل","سائل لصلب","سائل لغاز","غاز لسائل"],answer:0},
+      {q:"قانون بويل:",options:["P₁V₁=P₂V₂","V₁/T₁=V₂/T₂","P₁/T₁=P₂/T₂","PV=nRT"],answer:0},
+      {q:"قانون الغاز المثالي:",options:["PV=nRT","P₁V₁=P₂V₂","V/T=const","P/T=const"],answer:0},
+      {q:"STP:",options:["0°C و1 atm","25°C و1 atm","0°C و2 atm","100°C و1 atm"],answer:0},
+      {q:"الغاز المثالي:",options:["لا قوى تجاذب","جزيئاته كبيرة","يتفاعل","له حجم ثابت"],answer:0},
+      {q:"أكثر العناصر كهروسالبية:",options:["الفلور","الكلور","الأكسجين","النيتروجين"],answer:0},
+      {q:"NaCl مركب:",options:["أيوني","تساهمي","فلزي","هيدروجيني"],answer:0},
+      {q:"شكل H₂O:",options:["منحني","خطي","رباعي","مثلث"],answer:0},
+      {q:"الصيغة الأولية:",options:["أبسط نسبة صحيحة","العدد الفعلي","الكتلة المولية","عدد المولات"],answer:0},
+      {q:"التسامي:",options:["صلب لغاز","غاز لصلب","سائل لغاز","غاز لسائل"],answer:0}
+    ]
+  }
+};
+
+/* ===================== أدوات عشوائية ===================== */
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function shuffleQuestion(q){
+  const indexed=q.options.map((opt,idx)=>({opt,correct:idx===q.answer}));
+  const mixed=shuffle(indexed);
+  return { q:q.q, options:mixed.map(x=>x.opt), answer:mixed.findIndex(x=>x.correct) };
+}
+
+let currentQuiz=null;
+const app=document.getElementById("app");
+
+function goToPage(page, param){
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(page==="welcome") renderWelcome();
+  else if(page==="subjects") renderSubjects();
+  else if(page==="lessons") renderLessonsList(param);
+  else if(page==="lesson") renderLesson(param.subject, param.lessonId);
+  else if(page==="finalQuiz") renderFinalQuiz(param);
+}
+
+/* 1) الترحيب */
+function renderWelcome(){
+  app.innerHTML=`
+    <section class="welcome-page">
+      <div class="author">إعداد: سعود الصيعري</div>
+      <h2>👋 أهلاً وسهلاً بك</h2>
+      <p class="lead">المراجعة الشاملة — الثاني الثانوي — نظام المسارات</p>
+      <button class="btn-enter" onclick="goToPage('subjects')">الدخول إلى الصفحة الرئيسية ➔</button>
+    </section>
+  `;
+}
+
+/* 2) المواد */
+function renderSubjects(){
+  const subjects = [
+    {key:"math", name:"الرياضيات 2-1", icon:"📐", tileClass:"tile-math", desc:"4 فصول + اختبار شامل"},
+    {key:"arabic", name:"الكفايات اللغوية 2-1", icon:"📖", tileClass:"tile-arabic", desc:"5 كفايات + اختبار شامل"},
+    {key:"english", name:"اللغة الإنجليزية MegaGoal 2", icon:"🌐", tileClass:"tile-english", desc:"12 وحدة + اختبار شامل"},
+    {key:"biology", name:"الأحياء 1-2", icon:"🧬", tileClass:"tile-biology", desc:"9 فصول + اختبار شامل"},
+    {key:"physics", name:"الفيزياء 2", icon:"⚛️", tileClass:"tile-physics", desc:"6 فصول + اختبار شامل"},
+    {key:"chemistry", name:"الكيمياء 1-2", icon:"🧪", tileClass:"tile-chemistry", desc:"7 فصول + اختبار شامل"}
+  ];
+  app.innerHTML=`
+    <section class="hub-page">
+      <h2>الصفحة الرئيسية</h2>
+      <p class="sub">اختر المادة التي تريد مراجعتها</p>
+      <div class="subjects-grid">
+        ${subjects.map(s=>`
+          <div class="subject-tile ${s.tileClass}" onclick="goToPage('lessons','${s.key}')">
+            <div class="icon">${s.icon}</div>
+            <h3>${s.name}</h3>
+            <p>${s.desc}</p>
+          </div>
+        `).join("")}
+      </div>
+      <div class="actions" style="margin-top:26px">
+        <button class="back-btn" onclick="goToPage('welcome')">⬅ رجوع للترحيب</button>
+      </div>
+    </section>
+  `;
+}
+
+/* 3) قائمة الدروس */
+function renderLessonsList(subjectKey){
+  const s = allData[subjectKey];
+  app.innerHTML=`
+    <section class="list-page">
+      <div class="top-back">
+        <h2>${s.icon} ${s.name}</h2>
+        <button class="back-btn" onclick="goToPage('subjects')">⬅ رجوع للمواد</button>
+      </div>
+      <p class="hint">اختر الدرس (المهم + الملخص + الشرح المفصل + 10 أسئلة تجريبية):</p>
+      <div class="page-list">
+        ${s.lessons.map(l=>`
+          <button class="page-btn" onclick="goToPage('lesson',{subject:'${subjectKey}',lessonId:'${l.id}'})">
+            ${l.title}
+            <span class="desc">ملخص + شرح + 10 أسئلة</span>
+          </button>
+        `).join("")}
+        <button class="page-btn final-btn" onclick="goToPage('finalQuiz','${subjectKey}')">
+          🏆 الاختبار الشامل للمادة
+          <span class="desc">20 سؤالاً — سؤال بسؤال</span>
+        </button>
+      </div>
+    </section>
+  `;
+}
+
+/* 4) الدرس */
+function renderLesson(subjectKey, lessonId){
+  const s = allData[subjectKey];
+  const l = s.lessons.find(x=>x.id===lessonId);
+  if(!l){ app.innerHTML="<p>الدرس غير موجود.</p>"; return; }
+  const practiceHTML=`
+    <div class="practice-box">
+      <h3>🧪 جرّب بنفسك (10 أسئلة تجريبية)</h3>
+      ${l.practice.map((p,idx)=>`
+        <div class="practice-q" id="pq-${l.id}-${idx}">
+          <div class="pq-title">سؤال ${idx+1}: ${p.q}</div>
+          <div class="pq-options">
+            ${p.options.map((opt,j)=>`<button class="pq-opt" onclick="checkPractice('${l.id}',${idx},${j})">${opt}</button>`).join("")}
+          </div>
+          <div class="pq-feedback" id="fb-${l.id}-${idx}"></div>
+          <button class="solution-btn" onclick="toggleSolution('${l.id}-${idx}')">💡 عرض الحل</button>
+          <div class="solution-content" id="sol-${l.id}-${idx}">${p.solution}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+  app.innerHTML=`
+    <div class="top-back">
+      <button class="back-btn" onclick="goToPage('lessons','${subjectKey}')">⬅ رجوع للدروس</button>
+      <button class="back-btn" onclick="goToPage('subjects')">🏠 المواد</button>
+    </div>
+    <div class="lesson-head">
+      <h2>${l.title}</h2>
+      <span class="tag">${s.name}</span>
+    </div>
+    <div class="split">
+      <div class="side-box important">
+        <span class="box-title">⭐ المهم</span>
+        ${l.important}
+      </div>
+      <div class="side-box summary">
+        <span class="box-title">📋 الملخص</span>
+        ${l.summary}
+      </div>
+    </div>
+    <div class="detailed-explain">${l.detailed}</div>
+    ${practiceHTML}
+  `;
+}
+
+/* أسئلة تجريبية */
+let practiceLookup = {};
+Object.values(allData).forEach(sub=>{
+  sub.lessons.forEach(l=>{
+    l.practice.forEach((p,idx)=>{ practiceLookup[`${l.id}-${idx}`] = p; });
+  });
+});
+
+function checkPractice(lessonId,qIdx,optIdx){
+  const q = practiceLookup[`${lessonId}-${qIdx}`];
+  const box = document.getElementById(`pq-${lessonId}-${qIdx}`);
+  const fb = document.getElementById(`fb-${lessonId}-${qIdx}`);
+  const btns = box.querySelectorAll(".pq-opt");
+  btns.forEach(b=>b.disabled=true);
+  btns[q.answer].classList.add("correct");
+  if(optIdx===q.answer){
+    fb.textContent="✅ إجابة صحيحة! أحسنت.";
+    fb.className="pq-feedback ok";
+  } else {
+    btns[optIdx].classList.add("wrong");
+    fb.textContent="❌ إجابة غير صحيحة. راجع الحل بالأسفل.";
+    fb.className="pq-feedback no";
+  }
+  document.getElementById(`sol-${lessonId}-${qIdx}`).classList.add("show");
+}
+function toggleSolution(id){
+  document.getElementById(`sol-${id}`).classList.toggle("show");
+}
+
+/* ===================== الاختبار التفاعلي (سؤال بسؤال) ===================== */
+function renderFinalQuiz(subjectKey){
+  const s = allData[subjectKey];
+  const bank = shuffle(s.bank).slice(0,20);
+  const questions = shuffle(bank.map(shuffleQuestion));
+  currentQuiz = {
+    subjectKey,
+    questions,
+    currentIndex:0,
+    correctCount:0,
+    finished:false
+  };
+  renderSingleQuestion();
+}
+
+function renderSingleQuestion(){
+  const { subjectKey, questions, currentIndex } = currentQuiz;
+  const s = allData[subjectKey];
+  const q = questions[currentIndex];
+  const total = questions.length;
+  const progressPercent = Math.round((currentIndex / total) * 100);
+
+  app.innerHTML=`
+    <div class="top-back">
+      <button class="back-btn" onclick="goToPage('lessons','${subjectKey}')">⬅ رجوع للدروس</button>
+      <button class="back-btn" onclick="goToPage('subjects')">🏠 المواد</button>
+    </div>
+    <div class="quiz-topbar">
+      <h2>الاختبار الشامل: ${s.name}</h2>
+      <span class="progress">السؤال ${currentIndex+1} من ${total}</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${progressPercent}%"></div></div>
+    <div class="single-question">
+      <span class="q-label">سؤال ${currentIndex+1}</span>
+      <div class="q-body">${q.q}</div>
+      <div class="choices">
+        ${q.options.map((opt,j)=>`
+          <button class="choice-btn" onclick="answerQuestion(${j})">${opt}</button>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function answerQuestion(selectedIdx){
+  const { questions, currentIndex } = currentQuiz;
+  const q = questions[currentIndex];
+  if(selectedIdx === q.answer) currentQuiz.correctCount++;
+  currentQuiz.currentIndex++;
+  if(currentQuiz.currentIndex >= questions.length){
+    showFinalResult();
+  } else {
+    renderSingleQuestion();
+  }
+}
+
+function showFinalResult(){
+  const { subjectKey, questions, correctCount } = currentQuiz;
+  const s = allData[subjectKey];
+  const total = questions.length;
+  const percent = Math.round((correctCount / total) * 100);
+  const pass = percent >= 60;
+
+  app.innerHTML=`
+    <div class="top-back">
+      <button class="back-btn" onclick="goToPage('lessons','${subjectKey}')">⬅ رجوع للدروس</button>
+      <button class="back-btn" onclick="goToPage('subjects')">🏠 المواد</button>
+    </div>
+    <div class="result-box">
+      <h2>${pass?"🎉 مبروك! اجتزت الاختبار":"😔 لم تجتز الاختبار"}</h2>
+      <div class="score ${pass?"pass":"fail"}">${percent}%</div>
+      <p>أجبت بشكل صحيح على <strong>${correctCount}</strong> من <strong>${total}</strong> سؤالاً</p>
+      <p>المادة: ${s.name}</p>
+      <div class="actions">
+        <button class="btn btn-main" onclick="goToPage('finalQuiz','${subjectKey}')">🔁 إعادة الاختبار (أسئلة جديدة)</button>
+        <button class="btn btn-outline" onclick="goToPage('lessons','${subjectKey}')">📝 الدروس</button>
+        <button class="btn btn-outline" onclick="goToPage('subjects')">🏠 المواد</button>
+      </div>
+    </div>
+  `;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+renderWelcome();
+</script>
+</body>
+</html>
